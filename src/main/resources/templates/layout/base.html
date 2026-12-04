@@ -14,21 +14,20 @@ and supplies its own <title> and <main id="main">. Model attributes come from La
 	<link rel="icon" th:href="@{/favicon.ico}" sizes="32x32">
 	<link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml">
 	<link rel="apple-touch-icon" th:href="@{/apple-touch-icon.png}">
-	<link rel="stylesheet" th:href="@{/webjars/bootstrap/dist/css/bootstrap.min.css}">
-	<link rel="stylesheet" th:href="@{/css/site.css}">
+	<link rel="preload" th:href="@{/fonts/atkinson-next-400.woff2}" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+	<meta name="theme-color" content="#F6F7F4">
 </head>
 <body>
 	<a class="skip" href="#main" th:text="#{layout.skip}">Skip to main content</a>
 
 	<header class="site-header">
-		<div class="wrap header-row">
-			<a class="logo" th:href="@{/{l}(l=${l})}"><span class="visually-hidden">Rahul Gurung, </span><span
-					aria-hidden="true">R<span class="dot">.</span> Gurung</span><span class="visually-hidden"
-					th:text="#{nav.home}">Home</span></a>
+		<div class="header-row">
+			<a class="logo" th:href="@{/{l}(l=${l})}" th:aria-current="${page == ''} ? 'page' : null"><span
+					aria-hidden="true">rg<span class="cursor">_</span></span><span class="visually-hidden"
+					th:text="|Rahul Gurung, #{nav.home}|">Rahul Gurung, Home</span></a>
 			<nav class="nav" th:aria-label="#{nav.label}">
 				<ul class="nav-links">
-					<li><a th:href="@{/{l}(l=${l})}" th:aria-current="${page == ''} ? 'page' : null"
-							th:text="#{nav.home}">Home</a></li>
 					<li><a th:href="@{/{l}/projects(l=${l})}"
 							th:aria-current="${page == '/projects'} ? 'page' : (${#strings.startsWith(page, '/projects/')} ? 'true' : null)"
 							th:text="#{nav.projects}">Projects</a></li>
@@ -46,6 +45,7 @@ and supplies its own <title> and <main id="main">. Model attributes come from La
 								th:text="#{__${'lang.name.' + link.key}__}">English</span></a>
 					</li>
 				</ul>
+				<a class="btn btn-secondary nav-cv" th:href="@{/{l}/cv.pdf(l=${l})}" th:text="#{nav.cv}">CV</a>
 			</nav>
 		</div>
 	</header>
@@ -55,14 +55,19 @@ and supplies its own <title> and <main id="main">. Model attributes come from La
 	</main>
 
 	<footer class="site-footer">
-		<div class="wrap footer-row">
-			<ul>
+		<div class="footer-row">
+			<div class="footer-brand">
+				<p class="logo" aria-hidden="true">rg<span class="cursor">_</span></p>
+				<p th:text="#{footer.tagline}">Curious. Reliable. Ready to learn.</p>
+			</div>
+			<ul class="footer-links">
+				<li><a href="mailto:rahul@gurung.ch">rahul@gurung.ch</a></li>
 				<li><a href="https://github.com/RahulGurungWork" rel="noopener">GitHub</a></li>
 				<li><a href="https://www.linkedin.com/in/rahulgurungwork/" rel="noopener">LinkedIn</a></li>
 				<li><a th:href="@{/{l}/legal-notice(l=${l})}" th:text="#{footer.legalNotice}">Legal notice</a></li>
 				<li><a th:href="@{/{l}/privacy(l=${l})}" th:text="#{footer.privacy}">Privacy</a></li>
+				<li><small>© <span th:text="${#dates.year(#dates.createNow())}">2026</span> Rahul Gurung</small></li>
 			</ul>
-			<small>© <span th:text="${#dates.year(#dates.createNow())}">2026</span> Rahul Gurung</small>
 		</div>
 	</footer>
 </body>

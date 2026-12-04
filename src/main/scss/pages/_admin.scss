@@ -1,0 +1,409 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+// Admin area (Figma: Admin v2, ADR 0005): Ink sidebar on the left, content on Chalk.
+// Without a session (login page) there is no sidebar and the form sits in a centred card.
+
+.admin-shell {
+  display: grid;
+  flex: 1 0 auto;
+  @include desktop {
+    grid-template-columns: 256px minmax(0, 1fr);
+  }
+
+  > main {
+    min-width: 0;
+  }
+}
+
+// ---------------------------------------------------------------- Sidebar (Figma: Admin sidebar)
+.admin-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 20px;
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-brand);
+  @include desktop {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    gap: var(--space-xl);
+    padding: var(--space-xl) 20px;
+  }
+
+  a,
+  .admin-link {
+    color: var(--color-text-on-brand);
+    &:focus-visible {
+      @include focus-ring(true);
+    }
+  }
+  .logo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+    padding: 0;
+    font-size: 28px;
+    color: var(--color-text-on-brand);
+    .cursor {
+      color: var(--color-text-accent-on-dark);
+    }
+  }
+  .logo-tag {
+    margin-left: 0;
+    color: var(--color-text-on-brand);
+  }
+}
+
+.admin-nav {
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    @include desktop {
+      flex-direction: column;
+    }
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    &:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    &[aria-current] {
+      background: var(--color-bg-accent);
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+.admin-sidebar-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-lg);
+  margin-top: auto;
+  @include type("small");
+  @include desktop {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  a {
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  form {
+    display: block;
+    margin: 0;
+  }
+  .lang a {
+    color: var(--color-text-accent-on-dark);
+    &[aria-current="true"] {
+      color: var(--color-text-on-brand);
+    }
+  }
+  .lang li + li::before {
+    color: var(--color-text-accent-on-dark);
+  }
+}
+
+.admin-sidebar .lang {
+  display: flex;
+  list-style: none;
+  margin: 0 0 0 calc(-1 * var(--space-md));
+  padding: 0;
+}
+
+// ---------------------------------------------------------------- Content
+// The page's own <main class="section"> sits next to the sidebar.
+.admin-shell > main {
+  padding: var(--space-xl) 20px var(--space-3xl);
+  @include desktop {
+    padding: var(--space-2xl) var(--space-3xl) var(--space-3xl);
+  }
+
+  .wrap {
+    max-width: 1056px;
+    margin: 0;
+    padding: 0;
+  }
+  .section-head {
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+    h1 {
+      @include type("h2");
+    }
+  }
+}
+
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-xl);
+  margin-bottom: var(--space-xl);
+
+  .section-head {
+    margin-bottom: 0;
+  }
+  > p {
+    margin: 0;
+  }
+}
+
+.admin-narrow {
+  max-width: 560px;
+}
+
+// Dashboard stats (Figma: Admin · Dashboard).
+.admin-stats {
+  display: grid;
+  gap: var(--space-lg);
+  list-style: none;
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  @include desktop {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  li {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+  }
+  h3 {
+    color: var(--color-text-brand);
+    @include type("label");
+  }
+  p {
+    color: var(--color-text-secondary);
+  }
+}
+
+// ---------------------------------------------------------------- Tables (Figma: Admin · Projects list)
+.admin-table-wrap {
+  position: relative; // containing block for .visually-hidden labels, so they cannot widen the page
+  overflow-x: auto;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: var(--space-md) var(--space-md) var(--space-md) 0;
+    border-bottom: 1px solid var(--color-border-default);
+    text-align: left;
+    vertical-align: middle;
+  }
+  thead th {
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    @include type("label");
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  th[scope="row"] {
+    font-weight: 600;
+  }
+}
+
+.admin-slug {
+  color: var(--color-text-secondary);
+  @include type("small");
+}
+
+.admin-unread th a {
+  font-weight: 700;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-md);
+
+  form {
+    margin: 0;
+  }
+}
+
+// Button that looks like a link (admin table actions, logout).
+.admin-link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-brand);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.admin-actions a,
+.admin-danger {
+  font-weight: 600;
+}
+
+.admin-danger,
+.admin-danger:hover {
+  color: var(--color-feedback-danger);
+}
+
+// ---------------------------------------------------------------- Forms (Figma: Admin · Project form)
+.admin-form-wrap {
+  max-width: 760px;
+}
+
+.admin-form {
+  gap: var(--space-lg);
+
+  > fieldset {
+    display: grid;
+    gap: var(--space-lg);
+    margin: 0;
+    padding: var(--space-xl);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+  }
+  > fieldset > legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: var(--space-sm);
+    @include type("h4");
+  }
+  fieldset.field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    legend {
+      padding: 0;
+      margin-bottom: var(--space-sm);
+    }
+  }
+}
+
+.admin-row {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.admin-group + .admin-group {
+  margin-top: var(--space-2xl);
+}
+
+.admin-group h2 {
+  margin-bottom: var(--space-md);
+  @include type("h3");
+}
+
+// Message detail
+.admin-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-sm) var(--space-lg);
+  margin: 0 0 var(--space-lg);
+
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.admin-message {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// Delete confirmation: a dialog-like card (Figma: Admin · Delete confirmation).
+.admin-confirm {
+  max-width: 480px;
+  padding: var(--space-xl);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+
+  .section-head {
+    margin-bottom: var(--space-lg);
+    h1 {
+      @include type("h3");
+    }
+    p {
+      color: var(--color-text-primary);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Login (Figma: Admin · Login)
+.admin-login {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-2xl) 20px;
+  @include desktop {
+    padding-block: 88px;
+  }
+}
+
+.login-card {
+  display: grid;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  @include desktop {
+    padding: 40px;
+  }
+
+  .logo {
+    padding: 0;
+  }
+  .section-head {
+    gap: var(--space-sm);
+    margin-bottom: 0;
+    h1 {
+      @include type("h2");
+    }
+  }
+  .btn {
+    width: 100%;
+  }
+}

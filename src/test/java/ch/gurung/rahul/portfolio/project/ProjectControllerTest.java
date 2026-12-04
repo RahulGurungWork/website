@@ -34,7 +34,7 @@ class ProjectControllerTest {
 				"n8n-workflow", "n8n-Workflow", "Ein automatisierter Ablauf.", ProjectStatus.CURRENT,
 				List.of("n8n", "REST API"), null)));
 
-		assertThat(html("/de/projects")).contains("<html lang=\"de\"", "<h1>Projekte</h1>", "<h2>n8n-Workflow</h2>",
+		assertThat(html("/de/projects")).contains("<html lang=\"de\"", "<h1 class=\"title-cursor\">Projekte</h1>", "<h2>n8n-Workflow</h2>",
 				"<li>REST API</li>", "<svg class=\"art\" viewBox=\"0 0 320 180\" aria-hidden=\"true\"", "url(#art-dots-n8n)", "href=\"/de/projects/n8n-workflow\"",
 				"<span class=\"visually-hidden\"> zum Projekt n8n-Workflow</span>",
 				"<a href=\"/de/projects\" aria-current=\"page\">Projekte</a>");

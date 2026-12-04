@@ -18,7 +18,7 @@
 			<p th:if="${messages.isEmpty()}" th:text="#{admin.messages.empty}">No messages yet.</p>
 
 			<div class="admin-table-wrap" th:unless="${messages.isEmpty()}">
-				<table class="table admin-table admin-inbox">
+				<table class="admin-table admin-inbox">
 					<caption class="visually-hidden" th:text="#{admin.messages.heading}">Messages</caption>
 					<thead>
 						<tr>
@@ -32,9 +32,9 @@
 					<tbody>
 						<tr th:each="row : ${messages}" th:classappend="${row.read} ? '' : 'admin-unread'">
 							<td>
-								<span class="admin-badge admin-badge-on" th:unless="${row.read}"
+								<span class="badge" th:unless="${row.read}"
 									th:text="#{admin.message.new}">New</span>
-								<span class="admin-badge" th:if="${row.read}" th:text="#{admin.message.read}">Read</span>
+								<span class="badge badge-outline" th:if="${row.read}" th:text="#{admin.message.read}">Read</span>
 							</td>
 							<th scope="row"><a th:href="@{/{l}/admin/messages/{id}(l=${lang}, id=${row.id})}"
 									th:text="${row.name}">Anna Muster</a></th>

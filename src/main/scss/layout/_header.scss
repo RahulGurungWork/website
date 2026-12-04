@@ -1,0 +1,150 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+// Top navigation (Figma: Components v2 / Navigation). Sticky, Chalk background, hairline below.
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--color-bg-page);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding-block: 14px;
+  @include container;
+  @include desktop {
+    flex-wrap: nowrap;
+    gap: var(--space-xl);
+    padding-block: 20px;
+  }
+}
+
+// Wordmark "rg_": live text so it stays sharp and accessible. The underscore is the brand cursor.
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  padding-block: var(--space-sm);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 32px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  @include desktop {
+    font-size: 30px;
+  }
+  &:hover {
+    color: var(--color-text-primary);
+  }
+  .cursor {
+    color: var(--color-text-brand);
+  }
+}
+
+// Small label next to the wordmark, e.g. "Admin".
+.logo-tag {
+  margin-left: var(--space-sm);
+  font-family: var(--font-sans);
+  color: var(--color-text-secondary);
+  @include type("label");
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-md);
+  @include desktop {
+    gap: var(--space-xl);
+  }
+
+  ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.nav-links {
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+  @include desktop {
+    gap: var(--space-xl);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    &:hover,
+    &[aria-current] {
+      color: var(--color-text-brand);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+  }
+}
+
+// Phones: links move to their own row below the wordmark (no menu script needed).
+@media (max-width: #{$bp-desktop - 1px}) {
+  .header-row {
+    position: relative;
+  }
+  .site-header .nav {
+    order: 3;
+    width: 100%;
+  }
+  // Language switch next to the wordmark, so the header stays two rows high.
+  .site-header .lang {
+    position: absolute;
+    top: 14px;
+    right: $page-margin-mobile - 12px;
+  }
+  // On phones the CV is reached from the About section of the home page.
+  .nav .nav-cv {
+    display: none;
+  }
+}
+
+// Language switch "DE / EN" (Figma: Language switch). 44 px targets, the current language bold.
+.lang {
+  li + li::before {
+    content: "/";
+    color: var(--color-text-secondary);
+    @include type("small");
+  }
+  li {
+    display: flex;
+    align-items: center;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    @include type("small");
+    &:hover {
+      color: var(--color-text-brand);
+      text-decoration: underline;
+    }
+    &[aria-current="true"] {
+      font-weight: 700;
+      color: var(--color-text-brand);
+    }
+  }
+}

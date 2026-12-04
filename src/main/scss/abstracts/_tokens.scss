@@ -1,0 +1,97 @@
+// Design tokens · rg_ Corporate Design v2
+// Source of truth: Figma "rg_ · Corporate Design & Website", variable collections
+// Primitives / Color / Spacing & Radius. Keep names and values in sync with Figma.
+@use "sass:map";
+
+// ---------------------------------------------------------------- Primitives
+$primitives: (
+  "ink-900": #151E2A,
+  "ink-700": #3A4354,
+  "ink-500": #5E6674,
+  "forest-950": #0A2B25,
+  "forest-900": #0F3B33,
+  "forest-700": #1D5A4C,
+  "mint-300": #CFE8DC,
+  "mint-100": #E7F3ED,
+  "chalk-50": #F6F7F4,
+  "white": #FFFFFF,
+  "line-200": #DCE3DF,
+  "wine-700": #8E2A3B,
+);
+
+@function primitive($name) {
+  @return map.get($primitives, $name);
+}
+
+// ---------------------------------------------------------------- Semantic colours
+// Emitted as CSS custom properties (--color-…) in base/_root.scss; use those in components.
+$colors: (
+  "bg-page": primitive("chalk-50"),
+  "bg-surface": primitive("white"),
+  "bg-subtle": primitive("mint-100"),
+  "bg-accent": primitive("mint-300"),
+  "bg-brand": primitive("forest-900"),
+  "bg-inverse": primitive("ink-900"),
+  "action-primary": primitive("forest-900"),
+  "action-primary-hover": primitive("forest-950"),
+  "text-primary": primitive("ink-900"),
+  "text-secondary": primitive("ink-500"),
+  "text-brand": primitive("forest-900"),
+  "text-on-brand": primitive("chalk-50"),
+  "text-accent-on-dark": primitive("mint-300"),
+  "border-default": primitive("line-200"),
+  "border-brand": primitive("forest-900"),
+  "border-strong": primitive("ink-900"),
+  "feedback-danger": primitive("wine-700"),
+);
+
+// ---------------------------------------------------------------- Spacing (8 px system)
+$space: (
+  "xs": 4px,
+  "sm": 8px,
+  "md": 16px,
+  "lg": 24px,
+  "xl": 32px,
+  "2xl": 48px,
+  "3xl": 64px,
+  "4xl": 96px,
+);
+
+// ---------------------------------------------------------------- Radius
+$radius: (
+  "sm": 6px,    // small elements, inner screenshot corner
+  "md": 12px,   // form fields, outer screenshot frame
+  "lg": 20px,   // cards
+  "full": 999px // pills: buttons, tags
+);
+
+// ---------------------------------------------------------------- Layout
+$container-max: 1280px;
+$page-margin-desktop: 80px;
+$page-margin-mobile: 20px;
+$gutter-desktop: 24px;
+$gutter-mobile: 16px;
+$measure: 640px;        // max. width of running text (~68 characters)
+$bp-desktop: 768px;     // below this: mobile type sizes
+$bp-wide: 1200px;       // from here: two-column hero, about, contact and project header
+
+// ---------------------------------------------------------------- Typography
+$font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+$font-mono: "Atkinson Hyperlegible Mono", "Cascadia Mono", Consolas, monospace;
+
+// name: (weight, size, line-height, mobile-size, mobile-line-height)
+$type: (
+  "hero":    (700, 72px, 80px, 40px, 48px),
+  "display": (700, 64px, 72px, 40px, 48px),
+  "band":    (700, 56px, 64px, 32px, 40px),
+  "h1":      (700, 48px, 56px, 32px, 40px),
+  "h2":      (700, 36px, 44px, 28px, 36px),
+  "h3":      (600, 24px, 32px, 22px, 30px),
+  "h4":      (600, 20px, 28px, 18px, 26px),
+  "body-lg": (400, 20px, 32px, 20px, 32px),
+  "body":    (400, 17px, 28px, 17px, 28px),
+  "small":   (400, 14px, 22px, 14px, 22px),
+  "label":   (600, 13px, 16px, 13px, 16px),
+  "button":  (600, 16px, 20px, 16px, 20px),
+  "code":    (400, 15px, 24px, 15px, 24px),
+);

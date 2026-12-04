@@ -39,7 +39,7 @@ class CertificationControllerTest {
 								LocalDate.of(2026, 6, 15), "https://example.com/credential/123",
 								CertificationCategory.TECHNICAL)))));
 
-		assertThat(html("/de/certificates")).contains("<h1>Zertifikate</h1>",
+		assertThat(html("/de/certificates")).contains("<h1 class=\"title-cursor\">Zertifikate</h1>",
 				"<h2 id=\"cert-language_and_school\">Sprachen und Schule</h2>",
 				"<section class=\"cert-group\" aria-labelledby=\"cert-technical\">",
 				"<h2 id=\"cert-technical\">Technik</h2>",

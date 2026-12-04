@@ -12,7 +12,7 @@
 					<h1 th:text="#{admin.projects.heading}">Projects</h1>
 					<p th:text="#{admin.projects.lead}">The order here is the order on the website.</p>
 				</div>
-				<p><a class="btn btn-brand" th:href="@{/{l}/admin/projects/new(l=${lang})}"
+				<p><a class="btn btn-primary" th:href="@{/{l}/admin/projects/new(l=${lang})}"
 						th:text="#{admin.projects.new}">New project</a></p>
 			</div>
 
@@ -21,7 +21,7 @@
 			<p th:if="${projects.isEmpty()}" th:text="#{admin.projects.empty}">No projects yet.</p>
 
 			<div class="admin-table-wrap" th:unless="${projects.isEmpty()}">
-				<table class="table admin-table">
+				<table class="admin-table">
 					<caption class="visually-hidden" th:text="#{admin.projects.heading}">Projects</caption>
 					<thead>
 						<tr>
@@ -41,9 +41,9 @@
 							</th>
 							<td th:text="#{__${'projects.status.' + project.status}__}">Current project</td>
 							<td>
-								<span class="admin-badge admin-badge-on" th:if="${project.published}"
+								<span class="badge" th:if="${project.published}"
 									th:text="#{admin.project.published}">Published</span>
-								<span class="admin-badge" th:unless="${project.published}"
+								<span class="badge badge-outline" th:unless="${project.published}"
 									th:text="#{admin.project.hidden}">Hidden</span>
 							</td>
 							<td>
@@ -62,16 +62,16 @@
 										th:action="@{/{l}/admin/projects/{id}/move(l=${lang}, id=${project.id})}"
 										method="post">
 										<input type="hidden" name="direction" value="up">
-										<button class="admin-link" type="submit"><span
-												th:text="#{admin.action.up}">Move up</span><span class="visually-hidden"
+										<button class="btn btn-icon" type="submit"><span aria-hidden="true">↑</span><span
+												class="visually-hidden" th:text="#{admin.action.up}">Move up</span><span class="visually-hidden"
 												th:text="|: ${project.title}|">: Title</span></button>
 									</form>
 									<form th:unless="${project.last}"
 										th:action="@{/{l}/admin/projects/{id}/move(l=${lang}, id=${project.id})}"
 										method="post">
 										<input type="hidden" name="direction" value="down">
-										<button class="admin-link" type="submit"><span
-												th:text="#{admin.action.down}">Move down</span><span class="visually-hidden"
+										<button class="btn btn-icon" type="submit"><span aria-hidden="true">↓</span><span
+												class="visually-hidden" th:text="#{admin.action.down}">Move down</span><span class="visually-hidden"
 												th:text="|: ${project.title}|">: Title</span></button>
 									</form>
 									<a class="admin-danger"

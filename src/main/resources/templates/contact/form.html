@@ -16,7 +16,7 @@
 					<a class="mail" href="mailto:rahul@gurung.ch">rahul@gurung.ch</a></p>
 			</div>
 
-			<form th:action="@{/{l}/contact(l=${lang})}" th:object="${contactForm}" method="post" novalidate>
+			<form class="panel contact-form" th:action="@{/{l}/contact(l=${lang})}" th:object="${contactForm}" method="post" novalidate>
 				<div class="form-status form-errors" role="alert" th:if="${#fields.hasErrors('*')}">
 					<p th:text="#{contact.errorSummary}">Please correct the following:</p>
 					<ul>
@@ -63,7 +63,7 @@
 					<input th:field="*{website}" tabindex="-1" autocomplete="off">
 				</div>
 
-				<div><button class="btn btn-brand" type="submit" th:text="#{contact.send}">Send</button></div>
+				<div><button class="btn btn-primary" type="submit" th:text="#{contact.send}">Send</button></div>
 			</form>
 		</div>
 	</main>

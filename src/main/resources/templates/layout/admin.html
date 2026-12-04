@@ -11,35 +11,31 @@ and supplies its own <title> and <main id="main">. The logout button shows when 
 	<title th:replace="${title}">Admin – Rahul Gurung</title>
 	<link rel="icon" th:href="@{/favicon.ico}" sizes="32x32">
 	<link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml">
-	<link rel="stylesheet" th:href="@{/webjars/bootstrap/dist/css/bootstrap.min.css}">
-	<link rel="stylesheet" th:href="@{/css/site.css}">
+	<link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
 	<a class="skip" href="#main" th:text="#{layout.skip}">Skip to main content</a>
 
-	<header class="site-header">
-		<div class="wrap header-row">
-			<a class="logo" th:href="@{/{l}/admin(l=${l})}"><span aria-hidden="true">R<span class="dot">.</span>
-					Gurung</span> <span th:text="#{admin.label}">Admin</span></a>
-			<nav class="nav" th:aria-label="#{admin.nav.label}">
-				<ul class="nav-links">
-					<li th:if="${adminUser != null}"><a th:href="@{/{l}/admin/projects(l=${l})}"
+	<!--/* Logged in: Ink sidebar + content (Figma: Admin v2). Logged out (login page): content only. */-->
+	<div class="admin-shell" th:if="${adminUser != null}">
+		<aside class="admin-sidebar">
+			<a class="logo" th:href="@{/{l}/admin(l=${l})}"
+				th:aria-current="${page == '/admin'} ? 'page' : null"><span aria-hidden="true">rg<span
+						class="cursor">_</span></span><span class="logo-tag" th:text="#{admin.label}">Admin</span></a>
+			<nav class="admin-nav" th:aria-label="#{admin.nav.label}">
+				<ul>
+					<li><a th:href="@{/{l}/admin/projects(l=${l})}"
 							th:aria-current="${#strings.startsWith(page, '/admin/projects')} ? 'page' : null"
 							th:text="#{admin.nav.projects}">Projects</a></li>
-					<li th:if="${adminUser != null}"><a th:href="@{/{l}/admin/certificates(l=${l})}"
+					<li><a th:href="@{/{l}/admin/certificates(l=${l})}"
 							th:aria-current="${#strings.startsWith(page, '/admin/certificates')} ? 'page' : null"
 							th:text="#{admin.nav.certificates}">Certificates</a></li>
-					<li th:if="${adminUser != null}"><a th:href="@{/{l}/admin/messages(l=${l})}"
+					<li><a th:href="@{/{l}/admin/messages(l=${l})}"
 							th:aria-current="${#strings.startsWith(page, '/admin/messages')} ? 'page' : null"
 							th:text="#{admin.nav.messages}">Messages</a></li>
-					<li><a th:href="@{/{l}(l=${l})}" th:text="#{admin.nav.site}">View website</a></li>
-					<li th:if="${adminUser != null}">
-						<form class="admin-logout" th:action="@{/admin/logout}" method="post">
-							<input type="hidden" name="lang" th:value="${l}">
-							<button class="btn btn-outline-ink" type="submit" th:text="#{admin.logout}">Log out</button>
-						</form>
-					</li>
 				</ul>
+			</nav>
+			<div class="admin-sidebar-foot">
 				<ul class="lang" th:aria-label="#{lang.label}">
 					<li th:each="link : ${languageLinks}">
 						<a th:href="@{${link.value}}" th:lang="${link.key}" th:hreflang="${link.key}"
@@ -48,12 +44,23 @@ and supplies its own <title> and <main id="main">. The logout button shows when 
 								th:text="#{__${'lang.name.' + link.key}__}">English</span></a>
 					</li>
 				</ul>
-			</nav>
-		</div>
-	</header>
+				<a th:href="@{/{l}(l=${l})}"><span th:text="#{admin.nav.site}">View website</span> <span
+						aria-hidden="true">→</span></a>
+				<form class="admin-logout" th:action="@{/admin/logout}" method="post">
+					<input type="hidden" name="lang" th:value="${l}">
+					<button class="admin-link" type="submit" th:text="#{admin.logout}">Log out</button>
+				</form>
+			</div>
+		</aside>
 
-	<main id="main" th:replace="${content}">
-		<p>Page content</p>
-	</main>
+		<main id="main" th:replace="${content}">
+			<p>Page content</p>
+		</main>
+	</div>
+
+	<!--/* th:replace runs before th:if on the same element, hence the wrapper */-->
+	<th:block th:if="${adminUser == null}"><main id="main" th:replace="${content}">
+			<p>Page content</p>
+		</main></th:block>
 </body>
 </html>

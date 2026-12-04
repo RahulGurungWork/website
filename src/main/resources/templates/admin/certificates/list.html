@@ -12,7 +12,7 @@
 					<h1 th:text="#{admin.certificates.heading}">Certificates</h1>
 					<p th:text="#{admin.certificates.lead}">Grouped like the certificates page.</p>
 				</div>
-				<p><a class="btn btn-brand" th:href="@{/{l}/admin/certificates/new(l=${lang})}"
+				<p><a class="btn btn-primary" th:href="@{/{l}/admin/certificates/new(l=${lang})}"
 						th:text="#{admin.certificates.new}">New certificate</a></p>
 			</div>
 
@@ -25,7 +25,7 @@
 				<h2 th:id="|group-${group.category}|" th:text="#{__${'certificates.group.' + group.category}__}">
 					Technical</h2>
 				<div class="admin-table-wrap">
-					<table class="table admin-table">
+					<table class="admin-table">
 						<thead>
 							<tr>
 								<th scope="col" th:text="#{admin.certificates.col.name}">Name</th>
@@ -49,16 +49,16 @@
 											th:action="@{/{l}/admin/certificates/{id}/move(l=${lang}, id=${row.id})}"
 											method="post">
 											<input type="hidden" name="direction" value="up">
-											<button class="admin-link" type="submit"><span
-													th:text="#{admin.action.up}">Move up</span><span
+											<button class="btn btn-icon" type="submit"><span aria-hidden="true">↑</span><span
+												class="visually-hidden" th:text="#{admin.action.up}">Move up</span><span
 													class="visually-hidden" th:text="|: ${row.name}|">: Name</span></button>
 										</form>
 										<form th:unless="${row.last}"
 											th:action="@{/{l}/admin/certificates/{id}/move(l=${lang}, id=${row.id})}"
 											method="post">
 											<input type="hidden" name="direction" value="down">
-											<button class="admin-link" type="submit"><span
-													th:text="#{admin.action.down}">Move down</span><span
+											<button class="btn btn-icon" type="submit"><span aria-hidden="true">↓</span><span
+												class="visually-hidden" th:text="#{admin.action.down}">Move down</span><span
 													class="visually-hidden" th:text="|: ${row.name}|">: Name</span></button>
 										</form>
 										<a class="admin-danger"

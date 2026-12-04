@@ -1,0 +1,19 @@
+// Self-hosted fonts (no Google Fonts CDN, so no visitor data goes to third parties).
+// Files live in src/main/resources/static/fonts, latin subset, woff2. Licence: SIL Open Font License 1.1.
+$fonts: (
+  ("Atkinson Hyperlegible Next", 400, "atkinson-next-400"),
+  ("Atkinson Hyperlegible Next", 600, "atkinson-next-600"),
+  ("Atkinson Hyperlegible Next", 700, "atkinson-next-700"),
+  ("Atkinson Hyperlegible Mono", 400, "atkinson-mono-400"),
+  ("Atkinson Hyperlegible Mono", 700, "atkinson-mono-700"),
+);
+
+@each $family, $weight, $file in $fonts {
+  @font-face {
+    font-family: $family;
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("../fonts/#{$file}.woff2") format("woff2");
+  }
+}

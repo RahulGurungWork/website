@@ -1,0 +1,230 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+// Home page (Figma: Website v2 / Home · Desktop and Mobile).
+
+// Hero: intro left, Forest code card right; stacked on phones.
+.hero {
+  padding-block: var(--space-3xl);
+  @include desktop {
+    padding-block: 112px;
+  }
+}
+
+.hero-grid {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: center;
+  @media (min-width: $bp-wide) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+    gap: var(--space-3xl);
+  }
+}
+
+.hero-copy {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+
+  h1 {
+    @include type("hero");
+  }
+  .lede {
+    max-width: 600px;
+  }
+}
+
+// Values: three numbered columns with a Forest rule on top.
+.values {
+  display: grid;
+  gap: var(--space-xl);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  @include desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2xl);
+  }
+
+  li {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding-top: var(--space-lg);
+    border-top: 2px solid var(--color-border-brand);
+  }
+  h3 {
+    @include type("h3");
+  }
+  p {
+    color: var(--color-text-secondary);
+  }
+}
+
+.value-number {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-text-brand);
+  @include type("code", 700);
+}
+
+// About: Mint band, "My path" panel left, text, facts and skills right.
+.about {
+  padding-block: var(--space-3xl);
+  background: var(--color-bg-subtle);
+  @include desktop {
+    padding-block: 120px;
+  }
+}
+
+.about-grid {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: center;
+  @media (min-width: $bp-wide) {
+    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+    gap: 80px;
+  }
+}
+
+.path {
+  display: grid;
+  gap: var(--space-lg);
+  align-content: center;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-accent);
+  @include desktop {
+    padding: var(--space-2xl);
+    min-height: 560px;
+  }
+
+  ol {
+    display: grid;
+    gap: var(--space-lg);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    gap: var(--space-xs);
+    padding-left: var(--space-md);
+    border-left: 2px solid var(--color-border-brand);
+  }
+  strong {
+    color: var(--color-text-primary);
+    @include type("h4");
+  }
+  // Ink 500 on Mint 300 is 4.47:1 (below AA), so the step text stays Ink 900 on this panel.
+  span {
+    color: var(--color-text-primary);
+    @include type("small");
+  }
+}
+
+.about-text {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+
+  h2 {
+    @include type("h2");
+  }
+  > p {
+    max-width: none;
+  }
+}
+
+.about-intro {
+  @include type("body-lg");
+}
+
+// Facts table: label column 200 px, hairline above each row.
+.facts {
+  display: grid;
+  width: 100%;
+  margin: 0;
+
+  div {
+    display: grid;
+    gap: var(--space-xs) var(--space-lg);
+    padding-block: 14px;
+    border-top: 1px solid var(--color-border-default);
+    @include desktop {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+}
+
+.skills {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+
+  h3 {
+    @include type("h4");
+  }
+}
+
+.skill-level {
+  display: grid;
+  gap: var(--space-sm);
+
+  h4 {
+    color: var(--color-text-secondary);
+    @include type("label");
+  }
+}
+
+// Contact band (Figma: Home / Contact and the shorter band on inner pages): Forest, Chalk text.
+.contact-band {
+  padding-block: var(--space-3xl);
+  background: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+  @include desktop {
+    padding-block: 120px;
+  }
+
+  .eyebrow {
+    color: var(--color-text-accent-on-dark);
+  }
+  h2 {
+    margin-top: var(--space-lg);
+    color: var(--color-text-on-brand);
+    text-wrap: balance;
+    @include type("band");
+    @include desktop {
+      margin-top: var(--space-2xl);
+    }
+  }
+  .cursor {
+    color: var(--color-text-accent-on-dark);
+  }
+  p {
+    max-width: 720px;
+    margin-block: var(--space-lg) var(--space-2xl);
+    color: var(--color-text-accent-on-dark);
+    @include type("body-lg");
+    @include desktop {
+      margin-block: var(--space-2xl);
+    }
+  }
+  a:not(.btn) {
+    color: var(--color-text-on-brand);
+    font-weight: 600;
+    &:focus-visible {
+      @include focus-ring(true);
+    }
+  }
+  .actions {
+    gap: var(--space-lg);
+  }
+}

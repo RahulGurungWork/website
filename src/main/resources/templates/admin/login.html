@@ -4,8 +4,9 @@
 	<title th:text="#{admin.login.title}">Admin login – Rahul Gurung</title>
 </head>
 <body>
-	<main id="main" class="section">
-		<div class="wrap admin-narrow">
+	<main id="main" class="admin-login">
+		<div class="login-card">
+			<p class="logo" aria-hidden="true">rg<span class="cursor">_</span></p>
 			<div class="section-head">
 				<span class="eyebrow" th:text="#{admin.label}">Admin</span>
 				<h1 th:text="#{admin.login.heading}">Log in</h1>
@@ -41,9 +42,11 @@
 					<span class="hint" id="code-hint" th:text="#{admin.login.codeHint}">6 digits, changes every 30
 						seconds.</span>
 				</div>
-				<div><button class="btn btn-brand" type="submit" th:text="#{admin.login.submit}">Log in</button></div>
+				<div><button class="btn btn-primary" type="submit" th:text="#{admin.login.submit}">Log in</button></div>
 			</form>
 		</div>
+		<p><a class="back" th:href="@{/{l}(l=${lang})}"><span aria-hidden="true">← </span><span
+					th:text="#{admin.nav.site}">View website</span></a></p>
 	</main>
 </body>
 </html>

@@ -1,0 +1,104 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+// Sticky footer: the main area takes the free height.
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.wrap {
+  @include container;
+}
+
+// Sections: 64 px on phones, 96 px from tablet up (Figma: Values / Projects).
+.section {
+  padding-block: var(--space-3xl);
+  @include desktop {
+    padding-block: var(--space-4xl);
+  }
+}
+
+// Section bands, alternating backgrounds as in the Figma home page.
+.band-surface { background: var(--color-bg-surface); }
+.band-subtle { background: var(--color-bg-subtle); }
+
+// Heading block of a section or page: optional label, heading, lead text.
+.section-head {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+  max-width: 720px;
+
+  h1 {
+    @include type("display");
+  }
+  h2 {
+    @include type("h2");
+  }
+  p {
+    color: var(--color-text-secondary);
+  }
+}
+
+// Page header (projects, certificates, legal, errors): heading with the brand cursor.
+.page-head {
+  padding-top: var(--space-3xl);
+  @include desktop {
+    padding-top: var(--space-4xl);
+  }
+}
+
+// Heading row with a link on the right ("All projects →").
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-xl);
+  margin-bottom: var(--space-2xl);
+
+  .section-head {
+    margin-bottom: 0;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+
+  form {
+    margin: 0;
+  }
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-md);
+  max-width: $measure;
+
+  h2 {
+    margin-top: var(--space-lg);
+    @include type("h4");
+  }
+  h3 {
+    margin-top: var(--space-sm);
+    @include type("h4");
+  }
+}
+
+.plain-list {
+  display: grid;
+  gap: var(--space-xs);
+  padding-left: var(--space-lg);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+}

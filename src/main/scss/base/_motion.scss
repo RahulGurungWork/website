@@ -1,0 +1,97 @@
+@use "../abstracts/tokens" as *;
+
+// Motion · calm and short. Only with prefers-reduced-motion: no-preference; without it the page is
+// exactly the same, only still. No JavaScript: scroll reveals use CSS scroll-driven animations where
+// the browser has them (@supports), and other browsers simply show the content.
+// Loaded last in app.scss so these rules apply on top of the components.
+
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration: 250ms;
+  --duration-enter: 500ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  // ---------------------------------------------------------------- Hover and focus
+  a,
+  .btn,
+  .admin-link,
+  input,
+  select,
+  textarea {
+    transition:
+      color var(--duration-fast) ease,
+      background-color var(--duration-fast) ease,
+      border-color var(--duration-fast) ease,
+      text-decoration-color var(--duration-fast) ease,
+      gap var(--duration-fast) ease;
+  }
+
+  // Nav: the underline fades in instead of jumping.
+  .nav-links a {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    &:hover,
+    &[aria-current] {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  // Cards: lift a little and take the Forest edge while pointed at; the visual zooms slightly.
+  .card {
+    transition:
+      transform var(--duration) var(--ease-out),
+      border-color var(--duration) ease;
+    .shot > * {
+      transition: transform 400ms var(--ease-out);
+    }
+    &:hover,
+    &:focus-within {
+      transform: translateY(-4px);
+      border-color: var(--color-border-brand);
+      .shot > * {
+        transform: scale(1.03);
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------- Page entry
+  // The first block of each page rises in once.
+  .hero-grid > *,
+  .project-hero > *,
+  main > .section:first-child .section-head,
+  .admin-login .login-card {
+    animation: rise var(--duration-enter) var(--ease-out) both;
+  }
+  .hero-grid > :nth-child(2),
+  .project-hero > :nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  // ---------------------------------------------------------------- Scroll reveal
+  @supports (animation-timeline: view()) {
+    .cards > li,
+    .values li,
+    .path,
+    .about-grid > *,
+    .facts,
+    .skills > *,
+    .cert,
+    .gallery figure,
+    .contact-band .wrap {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

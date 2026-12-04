@@ -1,0 +1,96 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+  @include type("body");
+}
+
+h1, h2, h3, h4 { color: var(--color-text-primary); }
+
+h1, .h1 { text-wrap: balance; @include type("h1"); }
+h2, .h2 { text-wrap: balance; @include type("h2"); }
+h3, .h3 { @include type("h3"); }
+h4, .h4 { @include type("h4"); }
+.display { text-wrap: balance; @include type("display"); }
+
+// Section label above headings ("eyebrow" in the templates).
+.eyebrow {
+  display: block;
+  color: var(--color-text-brand);
+  @include type("label");
+}
+
+.lede {
+  color: var(--color-text-secondary);
+  max-width: $measure;
+  @include type("body-lg");
+}
+
+.label {
+  color: var(--color-text-brand);
+  @include type("label");
+}
+
+small, .small {
+  @include type("small");
+}
+
+p {
+  max-width: $measure;
+}
+
+a {
+  color: var(--color-text-brand);
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: 2px;
+  }
+}
+
+code, kbd, pre, .mono {
+  font-family: var(--font-mono);
+}
+
+// The brand cursor "_": blinks once per page view (1 s), never with reduced motion.
+.cursor {
+  display: inline-block;
+  color: var(--color-text-brand);
+  animation: cursor-blink 1s steps(1) 1;
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.skip,
+.skip-link {
+  @include visually-hidden;
+  &:focus {
+    position: fixed !important;
+    top: var(--space-md);
+    left: var(--space-md);
+    width: auto;
+    height: auto;
+    clip: auto;
+    z-index: 100;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-bg-surface);
+    border-radius: var(--radius-sm);
+    @include focus-ring;
+  }
+}

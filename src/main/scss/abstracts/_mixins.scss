@@ -1,0 +1,72 @@
+@use "sass:map";
+@use "sass:list";
+@use "tokens" as *;
+
+// Mobile-first: styles default to mobile, this adds desktop.
+@mixin desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+// Text style from the type scale, incl. the mobile size below $bp-desktop.
+// $weight overrides the style's weight, e.g. type("small", 600) for a semibold small text.
+@mixin type($name, $weight: null) {
+  $t: map.get($type, $name);
+  font-weight: if($weight, $weight, list.nth($t, 1));
+  font-size: list.nth($t, 4);
+  line-height: list.nth($t, 5);
+  @if $name == "code" {
+    font-family: $font-mono;
+  }
+  @if $name == "label" {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  @if $name == "hero" or $name == "display" or $name == "band" or $name == "h1" {
+    letter-spacing: -0.015em;
+  }
+  @if $name == "h2" {
+    letter-spacing: -0.005em;
+  }
+  @if list.nth($t, 2) != list.nth($t, 4) {
+    @include desktop {
+      font-size: list.nth($t, 2);
+      line-height: list.nth($t, 3);
+    }
+  }
+}
+
+// Focus ring: 2 px Chalk + 2 px Forest; on dark surfaces Forest + Mint. Never removed.
+@mixin focus-ring($on-dark: false) {
+  outline: none;
+  @if $on-dark {
+    box-shadow: 0 0 0 2px var(--color-bg-brand), 0 0 0 4px var(--color-text-accent-on-dark);
+  } @else {
+    box-shadow: 0 0 0 2px var(--color-bg-page), 0 0 0 4px var(--color-action-primary);
+  }
+}
+
+// Content container: max. 1280 px with page margins.
+@mixin container {
+  width: 100%;
+  max-width: $container-max + 2 * $page-margin-desktop;
+  margin-inline: auto;
+  padding-inline: $page-margin-mobile;
+  @include desktop {
+    padding-inline: $page-margin-desktop;
+  }
+}
+
+// Hide visually, keep for screen readers.
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
