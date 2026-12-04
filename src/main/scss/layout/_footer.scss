@@ -1,0 +1,67 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+// Footer (Figma: Components v2 / Footer). Ink background, Mint tagline, Chalk links.
+.site-footer {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-brand);
+  @include type("small");
+
+  a {
+    color: var(--color-text-on-brand);
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+    &:focus-visible {
+      @include focus-ring(true);
+    }
+  }
+}
+
+.footer-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-block: var(--space-2xl);
+  @include container;
+  // Brand and links side by side only from $bp-wide, so the brand line never has to break.
+  @media (min-width: $bp-wide) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xl);
+  }
+}
+
+.footer-brand {
+  display: grid;
+  gap: var(--space-sm);
+
+  .logo {
+    padding: 0;
+    font-size: 28px;
+    color: var(--color-text-on-brand);
+    .cursor {
+      color: var(--color-text-accent-on-dark);
+    }
+  }
+  p {
+    color: var(--color-text-accent-on-dark);
+    white-space: nowrap;
+  }
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  @include desktop {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-sm) 28px;
+  }
+}

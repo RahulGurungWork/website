@@ -8,87 +8,122 @@
 		<section class="hero" aria-labelledby="hero-title">
 			<div class="wrap hero-grid">
 				<div class="hero-copy">
-					<h1 id="hero-title"><span th:text="#{home.hello}">Hello!</span>
-						<strong th:text="#{home.name}">I'm Rahul Gurung.</strong></h1>
-					<p th:text="#{home.intro}">I build backend applications with Java and Spring Boot.</p>
+					<p class="eyebrow" th:text="#{home.eyebrow}">Computer scientist apprentice (EFZ) · Application
+						development</p>
+					<!--/* The name is the first line of the h1: it stands out and the page's main heading names its owner. */-->
+					<h1 id="hero-title"><span class="hero-name">Rahul Gurung</span> <span class="hero-headline"><span
+								th:text="#{home.headline}">Curious about the why</span><span class="cursor"
+								aria-hidden="true">_</span></span></h1>
+					<p class="lede" th:text="#{home.intro}">I build backend applications with Java and Spring Boot.</p>
 					<div class="actions">
-						<a class="btn btn-brand" th:href="@{/{l}/contact(l=${lang})}"
+						<a class="btn btn-primary" th:href="@{/{l}/projects(l=${lang})}"><span
+								th:text="#{home.cta.projects}">See projects</span><span class="btn-arrow"
+								aria-hidden="true">→</span></a>
+						<a class="btn btn-secondary" th:href="@{/{l}/contact(l=${lang})}"
 							th:text="#{home.cta.contact}">Get in touch</a>
-						<a class="btn btn-outline-ink" th:href="@{/{l}/projects(l=${lang})}"
-							th:text="#{home.cta.projects}">See projects</a>
 					</div>
 				</div>
-				<div class="req" aria-hidden="true">
-					<div class="req-bar"><i></i><i></i><i></i></div>
-<pre><span class="m">GET</span> <span th:text="|/${lang}/projects|">/en/projects</span>
-<span class="ok">200 OK</span>  <span class="c" th:text="#{home.card.projects(${projects.size()})}">· 3 projects</span>
-
-<span class="m">GET</span> <span th:text="|/${lang}/certificates|">/en/certificates</span>
-<span class="ok">200 OK</span>  <span class="c">· Spring Boot 4 · Java 25</span></pre>
+				<div class="code-card" aria-hidden="true">
+					<div class="window-dots"><i></i><i></i><i></i></div>
+<pre>const rahul = {
+  <span th:text="#{home.code.role}">role: "IT apprentice (EFZ)",</span>
+  <span th:text="#{home.code.focus}">focus: ["Java", "Spring Boot", "n8n"],</span>
+  <span th:text="#{home.code.projects(${projects.size()})}">projects: 3,</span>
+  <span th:text="#{home.code.status}">status: "learning right now"</span>
+};
+<span class="cursor">_</span></pre>
 				</div>
+			</div>
+		</section>
+
+		<section class="section band-surface" aria-labelledby="values-title">
+			<div class="wrap">
+				<div class="section-head">
+					<h2 id="values-title" th:text="#{home.values.heading}">What defines me</h2>
+				</div>
+				<ol class="values">
+					<li th:each="n : ${ {1, 2, 3} }">
+						<span class="value-number" aria-hidden="true" th:text="|0${n}|">01</span>
+						<h3 th:text="#{__${'home.value.' + n + '.title'}__}">Listening</h3>
+						<p th:text="#{__${'home.value.' + n + '.text'}__}">First I understand what people need – then I
+							build.</p>
+					</li>
+				</ol>
 			</div>
 		</section>
 
 		<section class="section" aria-labelledby="projects-title" th:unless="${projects.isEmpty()}">
 			<div class="wrap">
-				<div class="section-head">
-					<span class="eyebrow" th:text="#{projects.eyebrow}">Portfolio</span>
-					<h2 id="projects-title" th:text="#{home.projects.heading}">Selected projects</h2>
-					<p th:text="#{home.projects.lead}">Three projects that show how I automate processes.</p>
+				<div class="section-head-row">
+					<div class="section-head">
+						<h2 id="projects-title" th:text="#{home.projects.heading}">Selected projects</h2>
+						<p th:text="#{home.projects.lead}">Three projects that show how I automate processes.</p>
+					</div>
+					<a class="btn btn-link" th:href="@{/{l}/projects(l=${lang})}"><span
+							th:text="#{home.projects.all}">All projects</span><span class="btn-arrow"
+							aria-hidden="true">→</span></a>
 				</div>
 				<ul class="cards">
 					<th:block th:each="project : ${projects}"><li th:replace="~{fragments/project-card :: card(${project}, 3)}"></li></th:block>
 				</ul>
-				<p class="section-more"><a th:href="@{/{l}/projects(l=${lang})}" th:text="#{home.projects.all}">All
-						projects</a></p>
 			</div>
 		</section>
 
-		<section class="section skills-band" aria-labelledby="skills-title">
-			<div class="wrap">
-				<div class="section-head">
-					<span class="eyebrow" th:text="#{skills.eyebrow}">Skills</span>
-					<h2 id="skills-title" th:text="#{skills.heading}">What I work with</h2>
-					<p th:text="#{skills.lead}">An honest picture of where I stand.</p>
-				</div>
-				<div class="skill-groups">
-					<div class="skill-group" th:each="group : ${skillGroups}">
-						<h3 th:text="#{__${'skills.group.' + group.key}__}">Languages</h3>
-						<ul>
-							<li th:each="skill : ${group.skills}">
-								<span th:text="${skill.name}">Java</span>
-								<span class="level" th:classappend="|level-${#strings.toLowerCase(skill.level)}|"
-									th:text="#{__${'skills.level.' + skill.level}__}">Comfortable</span>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section class="section" aria-labelledby="about-title">
+		<section class="about" aria-labelledby="about-title">
 			<div class="wrap about-grid">
-				<div class="section-head">
-					<span class="eyebrow" th:text="#{about.eyebrow}">About</span>
-					<h2 id="about-title" th:text="#{about.heading}">About me</h2>
+				<div class="path">
+					<h2 class="eyebrow" th:text="#{about.path}">My path</h2>
+					<ol>
+						<li><strong th:text="#{cv.vorlehre}">Pre-apprenticeship (Vorlehre)</strong>
+							<span th:text="#{cv.vorlehre.text}">Interface design in Figma.</span></li>
+						<li><strong th:text="#{cv.apprenticeship.dates}">08.2025 – 08.2029 (expected)</strong>
+							<span th:text="#{about.path.apprenticeship}">Apprenticeship as Informatiker EFZ · gibb
+								Bern</span></li>
+						<li><strong th:text="#{about.path.next.title}">After the apprenticeship</strong>
+							<span th:text="#{about.path.next.text}">Start as a junior backend developer.</span></li>
+					</ol>
 				</div>
-				<div class="prose">
-					<p><span th:text="#{about.apprenticeship}">Apprenticeship.</span>
+
+				<div class="about-text">
+					<h2 id="about-title" th:text="#{about.heading}">About me</h2>
+					<p class="about-intro"><span th:text="#{about.apprenticeship}">Apprenticeship.</span>
 						<span th:text="#{about.dates}">Dates.</span></p>
 					<p th:text="#{about.motivation}">Motivation.</p>
 					<p th:text="#{about.vorlehre}">Vorlehre.</p>
 					<p th:text="#{about.beyond}">Beyond IT.</p>
-					<h3 th:text="#{about.languages}">Languages</h3>
-					<ul class="plain-list">
-						<li th:text="#{about.lang.de}">German</li>
-						<li th:text="#{about.lang.en}">English</li>
-						<li th:text="#{about.lang.ne}">Nepali</li>
-					</ul>
-					<p><a class="btn btn-outline-ink" th:href="@{/{l}/cv.pdf(l=${lang})}" th:text="#{cv.download}">Download
-							CV (PDF)</a></p>
+					<dl class="facts">
+						<div>
+							<dt th:text="#{about.fact.school}">School</dt>
+							<dd th:text="#{about.fact.school.value}">gibb Berufsfachschule Bern</dd>
+						</div>
+						<div>
+							<dt th:text="#{about.languages}">Languages</dt>
+							<dd><span th:text="#{about.lang.de}">German</span> · <span th:text="#{about.lang.en}">English</span>
+								· <span th:text="#{about.lang.ne}">Nepali</span></dd>
+						</div>
+					</dl>
+					<a class="btn btn-secondary" th:href="@{/{l}/cv.pdf(l=${lang})}"><span
+							th:text="#{cv.download}">Download CV (PDF)</span><span class="btn-arrow"
+							aria-hidden="true">→</span></a>
+
+					<section class="skills" aria-labelledby="skills-title">
+						<h3 id="skills-title" th:text="#{skills.heading}">What I work with</h3>
+						<p class="muted small" th:text="#{skills.lead}">An honest picture of where I stand.</p>
+						<div class="skill-level" th:each="level : ${ {'STRONG', 'COMFORTABLE', 'LEARNING'} }">
+							<h4 th:text="#{__${'skills.level.' + level}__}">Strong</h4>
+							<ul class="chips chips-on-subtle">
+								<th:block th:each="group : ${skillGroups}">
+									<li th:each="skill : ${group.skills}" th:if="${#strings.toString(skill.level) == level}"
+										th:text="${skill.name}">Java</li>
+								</th:block>
+							</ul>
+						</div>
+					</section>
 				</div>
 			</div>
 		</section>
+
+		<section th:replace="~{fragments/contact-band :: band}"></section>
 	</main>
 </body>
 </html>

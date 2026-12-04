@@ -1,0 +1,38 @@
+// Project illustrations (templates/fragments/project-art.html): flat inline SVG coloured only by these
+// classes. v2 palette: Mint background, white windows, Ink outlines, one Forest element per illustration.
+:root {
+  --art-bg: var(--color-bg-subtle);
+  --art-surface: var(--color-bg-surface);
+  --art-ink: var(--color-text-primary);
+  --art-muted: #A9B4AF;
+  --art-line: var(--color-border-default);
+  --art-soft: rgba(207, 232, 220, 0.6);
+  --art-term: var(--color-bg-inverse);
+  --art-accent: var(--color-text-brand);
+  --art-highlight: var(--color-bg-accent);
+}
+
+.art-bg { fill: var(--art-bg); }
+.art-surface { fill: var(--art-surface); }
+.art-ink { fill: var(--art-ink); }
+.art-muted { fill: var(--art-muted); }
+.art-line { fill: var(--art-line); }
+.art-soft { fill: var(--art-soft); }
+.art-term { fill: var(--art-term); }
+.art-tint,
+.art-blush { fill: var(--art-highlight); }
+.art-red { fill: var(--art-accent); }
+.art-sun { fill: var(--art-highlight); }
+.art-none { fill: none; }
+.art-edge { stroke: var(--art-line); stroke-width: 1.5; }
+.art-edge-strong { stroke: var(--art-muted); stroke-width: 2; }
+.art-box { fill: var(--art-surface); stroke: var(--art-ink); stroke-width: 1.5; }
+.art-outline,
+.art-check,
+.art-wire,
+.art-arrow { stroke-linecap: round; stroke-linejoin: round; }
+.art-outline { stroke: var(--art-ink); stroke-width: 2; }
+.art-check { fill: none; stroke: var(--art-ink); stroke-width: 2; }
+.art-wire { fill: none; stroke: var(--art-muted); stroke-width: 2.5; }
+.art-wire-active { stroke: var(--art-accent); }
+.art-arrow { fill: none; stroke: var(--art-accent); stroke-width: 3; }

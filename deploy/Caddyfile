@@ -1,10 +1,10 @@
-# Draft until M8. Caddy obtains and renews Let's Encrypt certificates once DNS points here.
+# Caddy obtains and renews the Let's Encrypt certificates and redirects http to https.
 www.portfolio.rahul.gurung.ch {
 	encode zstd gzip
 	reverse_proxy app:8080
 	header {
-		# Enable HSTS only after HTTPS is confirmed working:
-		# Strict-Transport-Security "max-age=31536000"
+		# HSTS: browsers use only https for this host for a year. No includeSubDomains or preload.
+		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		X-Frame-Options "DENY"

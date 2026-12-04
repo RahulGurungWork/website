@@ -2,6 +2,7 @@ package ch.gurung.rahul.portfolio.cv;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.util.List;
 import java.util.Locale;
@@ -10,6 +11,7 @@ import ch.gurung.rahul.portfolio.certification.CertificationService;
 import ch.gurung.rahul.portfolio.home.Skills;
 import ch.gurung.rahul.portfolio.project.ProjectDetail;
 import ch.gurung.rahul.portfolio.project.ProjectService;
+import com.openhtmltopdf.outputdevice.helper.BaseRendererBuilder.FontStyle;
 import com.openhtmltopdf.pdfboxout.PdfRendererBuilder;
 import org.jsoup.Jsoup;
 import org.jsoup.helper.W3CDom;
@@ -55,6 +57,7 @@ public class CvService {
 		try {
 			PdfRendererBuilder builder = new PdfRendererBuilder();
 			builder.useFastMode();
+			useBrandFonts(builder);
 			builder.withW3cDocument(new W3CDom().fromJsoup(Jsoup.parse(html)), siteUrl);
 			builder.toStream(pdf);
 			builder.run();
@@ -63,6 +66,29 @@ public class CvService {
 			throw new UncheckedIOException("Rendering the CV failed", ex);
 		}
 		return pdf.toByteArray();
+	}
+
+	/**
+	 * Embeds the website's typefaces (corporate design v2) as subsets. OpenHTMLToPDF reads TrueType only, so the
+	 * PDF uses static TTF copies in {@code cv/fonts/} of the WOFF2 files the website serves.
+	 */
+	private static void useBrandFonts(PdfRendererBuilder builder) {
+		for (int weight : new int[] { 400, 600, 700 }) {
+			builder.useFont(() -> font("atkinson-next-" + weight), "Atkinson Hyperlegible Next", weight,
+					FontStyle.NORMAL, true);
+		}
+		for (int weight : new int[] { 400, 700 }) {
+			builder.useFont(() -> font("atkinson-mono-" + weight), "Atkinson Hyperlegible Mono", weight,
+					FontStyle.NORMAL, true);
+		}
+	}
+
+	private static InputStream font(String name) {
+		InputStream font = CvService.class.getResourceAsStream("/cv/fonts/" + name + ".ttf");
+		if (font == null) {
+			throw new IllegalStateException("Font missing on the classpath: cv/fonts/" + name + ".ttf");
+		}
+		return font;
 	}
 
 	private List<ProjectDetail> projects(Locale locale) {

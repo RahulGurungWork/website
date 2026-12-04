@@ -48,13 +48,13 @@ class HomeControllerTest {
 
 	@Test
 	void englishHomePage() throws Exception {
-		assertThat(html("/en")).contains("<html lang=\"en\"", "Hello!", "Skip to main content",
+		assertThat(html("/en")).contains("<html lang=\"en\"", "Curious about the why", "Skip to main content",
 				"href=\"/en/projects\"", "Legal notice");
 	}
 
 	@Test
 	void germanHomePage() throws Exception {
-		assertThat(html("/de")).contains("<html lang=\"de\"", "Guten Tag!", "Zum Hauptinhalt springen",
+		assertThat(html("/de")).contains("<html lang=\"de\"", "Neugierig auf das Warum", "Zum Hauptinhalt springen",
 				"href=\"/de/projects\"", "Impressum");
 	}
 
@@ -67,7 +67,7 @@ class HomeControllerTest {
 
 	@Test
 	void marksHomeAsCurrentPageAndListsAlternates() throws Exception {
-		assertThat(html("/en")).contains("<a href=\"/en\" aria-current=\"page\">Home</a>",
+		assertThat(html("/en")).contains("<a class=\"logo\" href=\"/en\" aria-current=\"page\">",
 				"<link rel=\"alternate\" hreflang=\"de\" href=\"http://localhost/de\">");
 	}
 
@@ -79,7 +79,7 @@ class HomeControllerTest {
 				new ProjectSummary("lerndoku-generator", "Lerndokumentations-Generator", "Ein Werkzeug.",
 						ProjectStatus.CURRENT, List.of("Java"), null)));
 
-		assertThat(html("/de")).contains("· 2 Projekte", "<h2 id=\"projects-title\">Ausgewählte Projekte</h2>",
+		assertThat(html("/de")).contains("projekte: 2,", "<h2 id=\"projects-title\">Ausgewählte Projekte</h2>",
 				"<h3>n8n-Workflow</h3>", "<h3>Lerndokumentations-Generator</h3>",
 				"href=\"/de/projects/lerndoku-generator\"", "Alle Projekte");
 	}
@@ -87,19 +87,18 @@ class HomeControllerTest {
 	@Test
 	void showsApprenticeshipSkillsAndAbout() throws Exception {
 		assertThat(html("/en")).contains("training as an Informatiker EFZ",
-				"<h2 id=\"skills-title\">What I work with</h2>", "<h3>Frameworks and databases</h3>",
-				"<span>Spring Boot</span> <span class=\"level level-learning\">Learning</span>",
-				"<span>Notion</span> <span class=\"level level-strong\">Strong</span>",
+				"<h3 id=\"skills-title\">What I work with</h3>", "<h4>Learning</h4>", "<li>Spring Boot</li>",
+				"<h4>Strong</h4>", "<li>Notion</li>",
 				"<h2 id=\"about-title\">About me</h2>", "philosophy club", "Nepali, basic",
-				"<a class=\"btn btn-outline-ink\" href=\"/en/cv.pdf\">Download CV (PDF)</a>");
+				"<a class=\"btn btn-secondary\" href=\"/en/cv.pdf\"><span>Download CV (PDF)</span>");
 		assertThat(html("/de")).contains("Lehre als Informatiker EFZ Applikationsentwicklung",
-				"<span>Java</span> <span class=\"level level-comfortable\">Sicher</span>", "<h2 id=\"about-title\">Über mich</h2>",
+				"<h4>Sicher</h4>", "<li>Java</li>", "<h2 id=\"about-title\">Über mich</h2>",
 				"Tischtennis");
 	}
 
 	@Test
 	void hidesProjectSectionWithoutProjects() throws Exception {
-		assertThat(html("/en")).contains("· 0 projects").doesNotContain("Selected projects");
+		assertThat(html("/en")).contains("projects: 0,").doesNotContain("Selected projects");
 	}
 
 	@Test

@@ -26,10 +26,10 @@
 			<div class="admin-message" th:text="${message.message}">Hello, I saw your project.</div>
 
 			<div class="actions">
-				<a class="btn btn-brand" th:href="|mailto:${message.email}|" th:text="#{admin.message.reply}">Reply by
+				<a class="btn btn-primary" th:href="|mailto:${message.email}|" th:text="#{admin.message.reply}">Reply by
 					email</a>
 				<form th:action="@{/{l}/admin/messages/{id}/unread(l=${lang}, id=${message.id})}" method="post">
-					<button class="btn btn-outline-ink" type="submit" th:text="#{admin.message.markUnread}">Mark as
+					<button class="btn btn-secondary" type="submit" th:text="#{admin.message.markUnread}">Mark as
 						unread</button>
 				</form>
 				<a class="admin-danger" th:href="@{/{l}/admin/messages/{id}/delete(l=${lang}, id=${message.id})}"

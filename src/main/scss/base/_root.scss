@@ -1,0 +1,17 @@
+@use "../abstracts/tokens" as *;
+
+// Tokens as CSS custom properties, so templates, inline SVGs and later themes can use them.
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+  @each $name, $value in $space {
+    --space-#{$name}: #{$value};
+  }
+  @each $name, $value in $radius {
+    --radius-#{$name}: #{$value};
+  }
+  --font-sans: #{$font-sans};
+  --font-mono: #{$font-mono};
+  color-scheme: light;
+}

@@ -18,7 +18,7 @@ spring:
     cache: true
   web:
     resources:
-      # Templates link /css/site-<hash>.css, so browsers may cache static files for a year
+      # Templates link /css/app-<hash>.css (compiled from src/main/scss), so browsers may cache static files for a year
       chain:
         strategy:
           content:

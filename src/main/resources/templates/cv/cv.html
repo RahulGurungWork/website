@@ -6,32 +6,43 @@
 	<meta charset="UTF-8">
 	<title th:text="#{cv.title}">Curriculum vitae – Rahul Gurung</title>
 	<meta name="author" content="Rahul Gurung">
+	<!--/* Corporate design v2: colours from src/main/scss/abstracts/_tokens.scss (Ink 900 #151E2A, Ink 500 #5E6674,
+		Forest 900 #0F3B33, Mint 100 #E7F3ED, Line 200 #DCE3DF), Atkinson fonts embedded by CvService. */-->
 	<style>
-		@page { size: A4; margin: 14mm 15mm 16mm 15mm;
+		@page { size: A4; margin: 12mm 15mm 14mm 15mm;
 			@bottom-center { content: element(footer); } }
-		body { font-family: sans-serif; font-size: 9pt; line-height: 1.35; color: #32373B; margin: 0; }
-		a { color: #A8303E; text-decoration: none; }
-		.footer { position: running(footer); font-size: 7.5pt; color: #4A5859; text-align: center; }
-		header { border-bottom: 2.5pt solid #C83E4D; padding-bottom: 8pt; margin-bottom: 4pt; }
-		h1 { font-size: 22pt; margin: 0; letter-spacing: -0.3pt; }
-		.role { font-size: 11pt; color: #A8303E; font-weight: bold; margin: 2pt 0 5pt; }
-		.contact { font-size: 8.5pt; color: #4A5859; }
-		h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.8pt; color: #A8303E;
-			border-bottom: 0.75pt solid #E6D9D4; padding-bottom: 2pt; margin: 10pt 0 5pt; }
+		body { font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 9pt; line-height: 1.32; color: #151E2A;
+			margin: 0; }
+		a { color: #0F3B33; text-decoration: none; }
+		.footer { position: running(footer); font-size: 7.5pt; color: #5E6674; text-align: center; }
+		header { border-bottom: 2pt solid #0F3B33; padding-bottom: 7pt; margin-bottom: 4pt; }
+		.header-row { width: 100%; border-collapse: collapse; }
+		.header-row td { padding: 0; vertical-align: top; }
+		.wordmark { font-family: "Atkinson Hyperlegible Mono", monospace; font-weight: 700; font-size: 20pt;
+			line-height: 1; text-align: right; color: #151E2A; }
+		.cursor { color: #0F3B33; }
+		h1 { font-size: 28pt; font-weight: 700; line-height: 1.1; margin: 0; letter-spacing: -0.4pt; }
+		.role { font-size: 11pt; color: #0F3B33; font-weight: 600; margin: 3pt 0 5pt; }
+		.contact { font-size: 8.5pt; color: #5E6674; margin: 0; }
+		h2 { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6pt; color: #0F3B33;
+			border-bottom: 0.75pt solid #DCE3DF; padding-bottom: 2pt; margin: 9pt 0 4pt; }
 		p { margin: 0 0 4pt; }
-		.entry { margin-bottom: 5pt; page-break-inside: avoid; }
+		.entry { margin-bottom: 4pt; page-break-inside: avoid; }
 		.entry.compact { margin-bottom: 1.5pt; }
 		.entry-head { width: 100%; border-collapse: collapse; }
 		.entry-head td { padding: 0; vertical-align: top; }
-		.entry-title { font-weight: bold; }
-		.entry-when { text-align: right; white-space: nowrap; color: #4A5859; width: 42%; }
+		.entry-title { font-weight: 600; }
+		.entry-when { text-align: right; white-space: nowrap; color: #5E6674; width: 42%; }
+		.date { font-family: "Atkinson Hyperlegible Mono", monospace; font-size: 8pt; }
 		.columns { width: 100%; border-collapse: collapse; }
 		.columns td { width: 50%; vertical-align: top; padding: 0; }
 		.columns td + td { padding-left: 14pt; }
-		.muted { color: #4A5859; }
-		.tags { font-size: 8pt; color: #4A5859; }
+		.muted { color: #5E6674; }
+		.tags { margin: 1pt 0 0; }
+		.tag { font-size: 7.5pt; font-weight: 600; color: #0F3B33; background-color: #E7F3ED; border-radius: 6pt;
+			padding: 1pt 5pt; margin-right: 3pt; }
 		.skills td { padding: 1.5pt 10pt 1.5pt 0; vertical-align: top; }
-		.skills td.group { font-weight: bold; width: 28%; }
+		.skills td.group { font-weight: 600; width: 28%; }
 		ul { margin: 0; padding-left: 12pt; }
 		li { margin-bottom: 1.5pt; }
 	</style>
@@ -40,7 +51,10 @@
 	<div class="footer"><span th:text="#{cv.footer(${siteUrl} + '/' + ${lang})}">Current version: site</span></div>
 
 	<header>
-		<h1>Rahul Gurung</h1>
+		<table class="header-row"><tr>
+			<td><h1>Rahul Gurung</h1></td>
+			<td class="wordmark" aria-hidden="true">rg<span class="cursor">_</span></td>
+		</tr></table>
 		<p class="role" th:text="#{cv.role}">Informatiker EFZ Applikationsentwicklung, in training</p>
 		<p class="contact"><span th:text="#{cv.location}">Flamatt, Switzerland</span> · <a
 				href="mailto:rahul@gurung.ch">rahul@gurung.ch</a> · <a th:href="${siteUrl} + '/' + ${lang}"
@@ -76,8 +90,8 @@
 						th:text="${project.endedOn.year}">2026</span></th:block></th:block></td>
 		</tr></table>
 		<p th:text="${project.summary}">Summary.</p>
-		<p class="tags" th:unless="${project.technologies.isEmpty()}"
-			th:text="${#strings.listJoin(project.technologies, ' · ')}">Java · SQL</p>
+		<p class="tags" th:unless="${project.technologies.isEmpty()}"><span class="tag"
+				th:each="technology : ${project.technologies}" th:text="${technology}">Java</span></p>
 	</div>
 
 	<h2 th:text="#{cv.skills}">Skills</h2>
@@ -97,7 +111,7 @@
 				<table class="entry-head"><tr>
 					<td><span class="entry-title" th:text="${certification.name}">Certificate</span>, <span class="muted"
 							th:text="${certification.issuer}">Issuer</span></td>
-					<td class="entry-when" th:text="${certification.issuedOn} ? ${#temporals.format(certification.issuedOn, 'MM.yyyy')} : ''">06.2026</td>
+					<td class="entry-when date" th:text="${certification.issuedOn} ? ${#temporals.format(certification.issuedOn, 'MM.yyyy')} : ''">06.2026</td>
 				</tr></table>
 			</div>
 		</th:block>

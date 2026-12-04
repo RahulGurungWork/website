@@ -12,6 +12,7 @@ import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.ColorScheme;
+import com.microsoft.playwright.options.ReducedMotion;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -69,7 +70,9 @@ abstract class BrowserTestSupport {
 	protected Page newPage(String acceptLanguage, ColorScheme colorScheme) {
 		this.context = browser.newContext(new Browser.NewContextOptions().setBaseURL("http://localhost:" + this.port)
 			.setLocale(acceptLanguage)
-			.setColorScheme(colorScheme));
+			.setColorScheme(colorScheme)
+			// Still pages: axe checks the final state, never an element halfway through a fade-in.
+			.setReducedMotion(ReducedMotion.REDUCE));
 		return this.context.newPage();
 	}
 

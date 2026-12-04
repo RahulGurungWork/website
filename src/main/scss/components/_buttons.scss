@@ -1,0 +1,117 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+// Buttons (Figma: Components v2 / Button). Pill shape, label underlined, optional arrow that moves on hover.
+// Primary: one per view, the main action. Secondary: supporting action. Ghost: inline/tertiary.
+// Inverse: on Forest/Ink backgrounds. Danger: confirm pages only, the verb carries the meaning.
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 52px;
+  padding: var(--space-md) var(--space-lg);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+  @include type("button");
+
+  &:hover {
+    gap: 12px;
+    text-decoration-thickness: 1px;
+  }
+  &:focus-visible {
+    text-decoration: none;
+    @include focus-ring;
+  }
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+    gap: var(--space-sm);
+  }
+}
+
+.btn-arrow {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--color-action-primary);
+  color: var(--color-text-on-brand);
+  &:hover {
+    background: var(--color-action-primary-hover);
+    color: var(--color-text-on-brand);
+  }
+}
+
+.btn-secondary {
+  border-color: var(--color-border-brand);
+  &:hover {
+    background: var(--color-bg-subtle);
+    color: var(--color-text-brand);
+  }
+}
+
+.btn-ghost {
+  &:hover {
+    background: var(--color-bg-subtle);
+    color: var(--color-text-brand);
+  }
+}
+
+// Text-only variant without side padding, e.g. "View project →" on cards.
+.btn-link {
+  min-height: 44px;
+  padding-inline: 0;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.btn-inverse {
+  background: var(--color-bg-page);
+  &:hover {
+    background: var(--color-bg-accent);
+    color: var(--color-text-brand);
+  }
+  &:focus-visible {
+    @include focus-ring(true);
+  }
+}
+
+.btn-danger {
+  background: var(--color-feedback-danger);
+  color: var(--color-text-on-brand);
+  &:hover {
+    color: var(--color-text-on-brand);
+  }
+}
+
+// Small round icon button (admin: move up/down). Needs a visually hidden label.
+.btn-icon {
+  min-height: 44px;
+  width: 44px;
+  padding: 0;
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  &:hover {
+    gap: 0;
+    background: var(--color-bg-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition: background-color 0.15s, color 0.15s, gap 0.15s;
+  }
+}

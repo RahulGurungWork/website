@@ -21,6 +21,8 @@
 		<axe-core-playwright.version>4.10.1</axe-core-playwright.version>
 		<openhtmltopdf.version>1.0.10</openhtmltopdf.version>
 		<jsoup.version>1.17.2</jsoup.version>
+		<dart-sass-maven-plugin.version>1.5.0</dart-sass-maven-plugin.version>
+		<dart-sass.version>1.83.0</dart-sass.version>
 	</properties>
 
 	<dependencies>
@@ -67,16 +69,6 @@
 			<groupId>org.jsoup</groupId>
 			<artifactId>jsoup</artifactId>
 			<version>${jsoup.version}</version>
-		</dependency>
-		<!-- Bootstrap CSS served from the app itself (no CDN); the locator resolves /webjars/bootstrap/... -->
-		<dependency>
-			<groupId>org.webjars.npm</groupId>
-			<artifactId>bootstrap</artifactId>
-			<version>5.3.8</version>
-		</dependency>
-		<dependency>
-			<groupId>org.webjars</groupId>
-			<artifactId>webjars-locator-lite</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.flywaydb</groupId>
@@ -171,6 +163,30 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<!-- Styles: src/main/scss is compiled to static/css on every build (no Bootstrap, no CDN).
+			     Partials (_*.scss) are not output on their own. Dart Sass version pinned for reproducible builds. -->
+			<plugin>
+				<groupId>io.github.cleydyr</groupId>
+				<artifactId>dart-sass-maven-plugin</artifactId>
+				<version>${dart-sass-maven-plugin.version}</version>
+				<configuration>
+					<version>${dart-sass.version}</version>
+					<inputFolder>${project.basedir}/src/main/scss</inputFolder>
+					<outputFolder>${project.build.outputDirectory}/static/css</outputFolder>
+					<style>COMPRESSED</style>
+					<noSourceMap>true</noSourceMap>
+					<stopOnError>true</stopOnError>
+				</configuration>
+				<executions>
+					<execution>
+						<id>compile-sass</id>
+						<phase>generate-resources</phase>
+						<goals>
+							<goal>compile-sass</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 			<!-- Runs *IT integration tests in `verify`; executions come from the Boot parent -->
 			<plugin>

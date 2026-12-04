@@ -1,0 +1,117 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+// Input (Figma: Components v2 / Input). Label above, hint below; error = 2 px Wine border and Wine text.
+form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+}
+
+label,
+.field > legend {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.hint {
+  color: var(--color-text-secondary);
+  @include type("small");
+}
+
+.field input:not([type="radio"]):not([type="checkbox"]),
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px var(--space-md);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  @include type("body");
+
+  &::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.field textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-width: 2px !important;
+  border-color: var(--color-feedback-danger) !important;
+}
+
+.field-error {
+  color: var(--color-feedback-danger);
+  @include type("small", 600);
+}
+
+// Radio and checkbox groups.
+.admin-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.admin-choices > div,
+.admin-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+
+  label {
+    font-weight: 400;
+  }
+  input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--color-action-primary);
+  }
+}
+
+// Honeypot field: hidden from people and screen readers.
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+// Status messages: success = Mint panel with Forest edge, errors = Wine edge.
+.form-status {
+  padding: var(--space-md) var(--space-lg);
+  border-left: 4px solid var(--color-border-brand);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.form-errors {
+  border-left-color: var(--color-feedback-danger);
+  background: var(--color-bg-surface);
+
+  ul {
+    margin: var(--space-sm) 0 0;
+    padding-left: var(--space-lg);
+  }
+  a {
+    color: var(--color-feedback-danger);
+    font-weight: 600;
+  }
+}

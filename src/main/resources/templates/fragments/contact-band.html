@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* Forest contact band at the end of the home, projects and certificates pages (Figma: Contact / Contact band). */-->
+<section class="contact-band" th:fragment="band" aria-labelledby="contact-band-title">
+	<div class="wrap">
+		<p class="eyebrow" th:text="#{contact.eyebrow}">Contact</p>
+		<h2 id="contact-band-title"><span th:text="#{contact.band.heading}">Let's get to know each other</span><span
+				class="cursor" aria-hidden="true">_</span></h2>
+		<p th:text="#{contact.lead}">Questions about a project or an open position? Write to me.</p>
+		<div class="actions">
+			<a class="btn btn-inverse" th:href="@{/{l}/contact(l=${lang})}"><span th:text="#{contact.band.cta}">Write
+					to me</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+			<a href="mailto:rahul@gurung.ch">rahul@gurung.ch</a>
+		</div>
+	</div>
+</section>
+</body>
+</html>

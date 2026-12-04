@@ -27,7 +27,10 @@ expect_status() {
 
 expect_body() {
 	local path="$1" needle="$2"
-	if curl -s --max-time 15 "$BASE$path" | grep -qF "$needle"; then pass "$path contains $needle"; else fail "$path lacks $needle"; fi
+	local body
+	# Read the whole body first: with pipefail, grep -q quitting early would fail curl with SIGPIPE.
+	body="$(curl -s --max-time 15 "$BASE$path" || true)"
+	if grep -qF "$needle" <<<"$body"; then pass "$path contains $needle"; else fail "$path lacks $needle"; fi
 }
 
 echo "Smoke test: $BASE"
@@ -50,7 +53,7 @@ location="$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Accept-Language: de-CH
 if [[ "$location" == */de ]]; then pass "/ (de) -> $location"; else fail "/ (de) -> '$location' (expected .../de)"; fi
 
 # Hashed stylesheet is served with a long cache lifetime
-css="$(curl -s "$BASE/en" | grep -oE '/css/site-[0-9a-f]+\.css' | head -n 1 || true)"
+css="$(curl -s "$BASE/en" | grep -oE '/css/app-[0-9a-f]+\.css' | head -n 1 || true)"
 if [ -n "$css" ] && curl -s -D - -o /dev/null "$BASE$css" | grep -qi '^cache-control:.*max-age=31536000'; then
 	pass "$css cached for a year"
 else
@@ -64,7 +67,8 @@ if [[ "$BASE" == https://* ]]; then
 	if [[ "$redirect" =~ ^30[178]\ https:// ]]; then pass "http -> https ($redirect)"; else fail "http -> '$redirect' (expected redirect to https)"; fi
 
 	headers="$(curl -s -D - -o /dev/null "$BASE/en")"
-	for header in 'x-content-type-options: nosniff' 'referrer-policy: strict-origin-when-cross-origin' 'x-frame-options: deny'; do
+	for header in 'strict-transport-security: max-age=31536000' 'x-content-type-options: nosniff' \
+		'referrer-policy: strict-origin-when-cross-origin' 'x-frame-options: deny'; do
 		if grep -qi "^$header" <<<"$headers"; then pass "header $header"; else fail "header $header missing"; fi
 	done
 	if grep -qi '^server:' <<<"$headers"; then fail "Server header exposed"; else pass "no Server header"; fi

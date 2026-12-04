@@ -1,0 +1,109 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+// Project card (Figma: Components v2 / Project card): 3 columns desktop, 1 column mobile.
+// Only the "View project" link is a link, so screen readers get one clear link per card.
+.cards {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+// Visual: screenshot, or the project illustration while there is none. Mint panel, 2:1.
+.shot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+
+  img,
+  .art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.card-body {
+  display: grid;
+  flex: 1; // cards in a row are equally tall; the link sits at the bottom of each
+  align-content: start;
+  gap: 12px;
+  padding: var(--space-lg) var(--space-lg) 0;
+
+  h2,
+  h3 {
+    @include type("h3");
+  }
+  p {
+    color: var(--color-text-secondary);
+  }
+}
+
+.card-foot {
+  padding: var(--space-xs) var(--space-lg) var(--space-md);
+}
+
+// Generic white panel (certificates, admin, "at a glance").
+.panel {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+}
+
+// Code card (Figma: Home / Hero): Forest panel, window dots, mono text. Decorative.
+.code-card {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+  @include desktop {
+    padding: 40px;
+  }
+
+  pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: 26px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    @include desktop {
+      font-size: 17px;
+      line-height: 30px;
+    }
+  }
+}
+
+.window-dots {
+  display: flex;
+  gap: 8px;
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-text-on-brand);
+    opacity: 0.45;
+  }
+  i:first-child {
+    opacity: 1;
+  }
+}

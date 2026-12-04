@@ -6,7 +6,7 @@
 <body>
 	<main id="main">
 		<article>
-			<header class="hero">
+			<header>
 				<div class="wrap project-hero">
 					<div class="project-head">
 						<a class="back" th:href="@{/{l}/projects(l=${lang})}"><span aria-hidden="true">← </span><span
@@ -24,9 +24,9 @@
 							<li th:each="technology : ${project.technologies}" th:text="${technology}">Java</li>
 						</ul>
 						<div class="actions" th:if="${project.repoUrl != null or project.demoUrl != null}">
-							<a th:if="${project.demoUrl}" class="btn btn-brand" th:href="${project.demoUrl}" rel="noopener"
+							<a th:if="${project.demoUrl}" class="btn btn-primary" th:href="${project.demoUrl}" rel="noopener"
 								th:text="#{projects.demo}">Live demo</a>
-							<a th:if="${project.repoUrl}" class="btn btn-outline-ink" th:href="${project.repoUrl}"
+							<a th:if="${project.repoUrl}" class="btn btn-secondary" th:href="${project.repoUrl}"
 								rel="noopener" th:text="#{projects.repo}">Source code</a>
 						</div>
 					</div>
