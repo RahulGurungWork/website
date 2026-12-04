@@ -153,6 +153,11 @@ first block of a page rises in once (500 ms); cards, values, certificates and th
 scrolling (CSS scroll-driven animations, no JavaScript; browsers without them just show the content).
 Browser tests run with reduced motion, so axe checks the final state.
 
+**CV PDF** (`templates/cv/cv.html`, OpenHTMLToPDF): same palette and type on A4, one page. Name 28 pt,
+role in Forest, `rg_` wordmark top right, labels in Forest caps, technologies as Mint 100 tags, dates in
+Mono. OpenHTMLToPDF reads TrueType only, so static TTF copies of the fonts live in `cv/fonts/` (classpath,
+not served) and are embedded as subsets.
+
 ## 8. Imagery
 
 Project illustrations (`fragments/project-art.html`): flat inline SVG coloured by the `--art-*` tokens (Mint
@@ -176,4 +181,3 @@ SCSS in `src/main/scss`, compiled by `dart-sass-maven-plugin` (Dart Sass pinned 
 - Admin dashboard stats cards and the delete dialog as an overlay (now a separate confirm page).
 - No project has real screenshots yet; all cards and detail pages show the illustration. Adding them
   needs files in `static/img/projects/` plus `project_image` rows (Flyway); the admin panel has no upload yet.
-- CV PDF (`templates/cv/cv.html`) still uses the v1 colours; restyle and embed the Atkinson TTFs.

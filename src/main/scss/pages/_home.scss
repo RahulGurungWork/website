@@ -27,6 +27,15 @@
   justify-items: start;
 
   h1 {
+    display: grid;
+    gap: var(--space-sm);
+  }
+  // Name: Forest, the size of a page title, right above the headline.
+  .hero-name {
+    color: var(--color-text-brand);
+    @include type("h1");
+  }
+  .hero-headline {
     @include type("hero");
   }
   .lede {

@@ -10,10 +10,11 @@
 				<div class="hero-copy">
 					<p class="eyebrow" th:text="#{home.eyebrow}">Computer scientist apprentice (EFZ) · Application
 						development</p>
-					<h1 id="hero-title"><span th:text="#{home.headline}">Curious about the why</span><span class="cursor"
-							aria-hidden="true">_</span></h1>
-					<p class="lede"><span th:text="#{home.name}">I'm Rahul Gurung.</span> <span
-							th:text="#{home.intro}">I build backend applications with Java and Spring Boot.</span></p>
+					<!--/* The name is the first line of the h1: it stands out and the page's main heading names its owner. */-->
+					<h1 id="hero-title"><span class="hero-name">Rahul Gurung</span> <span class="hero-headline"><span
+								th:text="#{home.headline}">Curious about the why</span><span class="cursor"
+								aria-hidden="true">_</span></span></h1>
+					<p class="lede" th:text="#{home.intro}">I build backend applications with Java and Spring Boot.</p>
 					<div class="actions">
 						<a class="btn btn-primary" th:href="@{/{l}/projects(l=${lang})}"><span
 								th:text="#{home.cta.projects}">See projects</span><span class="btn-arrow"
