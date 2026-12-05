@@ -25,7 +25,10 @@ trap 'rm -rf "$config"' EXIT
 # Only these two names are taken from the tarball; .env never leaves or enters the server this way
 tar -xzf - -C "$config" docker-compose.yml Caddyfile
 caddy_before="$(sha256sum Caddyfile | cut -d' ' -f1)"
-install -m 644 "$config/docker-compose.yml" "$config/Caddyfile" .
+install -m 644 "$config/docker-compose.yml" .
+# Write the Caddyfile in place, never replace it: Caddy has this single file bind-mounted, and a new
+# file (new inode) stays invisible to the running container, so "caddy reload" would re-read the old one.
+cat "$config/Caddyfile" > Caddyfile
 
 echo "--- pull $IMAGE"
 docker pull --quiet "$IMAGE"
