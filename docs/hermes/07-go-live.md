@@ -83,7 +83,7 @@ the dump taken before that deploy. Redeploy without a new commit: Actions → De
 
 ## 7. After the first deploy
 
-- [ ] Caddy: enable HSTS (`Strict-Transport-Security "max-age=31536000"`); deploy again
+- [x] Caddy: enable HSTS (`Strict-Transport-Security "max-age=31536000"`); live since 2026-12-05
 - [ ] Deploy workflow runs after every passing CI run on `main` (set up 2026-10-30; tick after the first one)
 - [ ] Backups: cron for `deploy/backup.sh` (see the script header)
 - [ ] Off-site copy: to Rahul's PC (decided 2026-10-23), pulled from the server with `scp`/`rsync`; the PC must
