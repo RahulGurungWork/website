@@ -37,3 +37,6 @@ test-results/
 Thumbs.db
 desktop.ini
 lighthouse-reports/
+
+# Local preview config for Claude Code (machine-specific)
+.claude/launch.json
