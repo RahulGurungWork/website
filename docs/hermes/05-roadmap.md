@@ -14,7 +14,7 @@ Status 2026-10-23: M1–M7 are done and the site is live at <https://www.portfol
 | 2026-11-23 | M5 Certifications and legal pages | Pages render in both languages | Done 2026-10-17 (PR #2); legal texts still to review against official guidance |
 | 2026-11-30, 12-07 | M6 Contact form | Test mail arrives (Mailpit locally); failure paths tested | Done 2026-10-17 (PR #3): honeypot, rate limit 5/10 min, mail via SMTP, one-year retention |
 | 2026-12-14, 12-21 | M7 Quality pass | Automated checks green; manual checklist done | Automated part done 2026-10-17 (PR #4), re-run 2026-10-23: 129 tests pass; manual checklist open |
-| 2026-12-28, 2027-01-04 | M8 Production | Live over HTTPS; smoke test passes | Live since 2026-10-23, deployed by hand; mail password, CD, backups, monitoring open; HSTS live since 2026-12-05 ([`07-go-live.md`](07-go-live.md)) |
+| 2026-12-28, 2027-01-04 | M8 Production | Live over HTTPS; smoke test passes | Live since 2026-10-23; CD (deploy after green CI) and HSTS live since 2026-12-05; mail password, backups, monitoring open ([`07-go-live.md`](07-go-live.md)) |
 | 2027-01-11 | Buffer | Ends 2027-01-17 | |
 
 Added beyond the plan on 2026-10-18 and live since 2026-10-23: Skills and About sections on the home page, and the CV as PDF (FR10, originally "later").
