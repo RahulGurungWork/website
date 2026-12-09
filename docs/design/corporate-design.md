@@ -130,7 +130,7 @@ Radius: `sm` 6 (inner screenshot) · `md` 12 (inputs, screenshot frame, tile) ·
 
 | Component | Class | Notes |
 |---|---|---|
-| Button | `.btn` + `.btn-primary` / `-secondary` / `-ghost` / `-inverse` / `-danger` / `-link` | Pill, label underlined, optional `→` (`.btn-arrow`, moves 4 px on hover). One primary per view. Inverse on Forest/Ink. Danger only on confirm pages |
+| Button | `.btn` + `.btn-primary` / `-secondary` / `-ghost` / `-inverse` / `-danger` / `-link` | Pill, label underlined (except the two hero buttons on the home page), optional `→` (`.btn-arrow`, moves 4 px on hover). One primary per view. Inverse on Forest/Ink. Danger only on confirm pages |
 | Tag | `.chips li` | Mint 100 pill, Forest 14/22 600. White on Mint bands (`.chips-on-subtle`) |
 | Badge | `.badge` / `.badge-outline` | Admin status: filled = on, outline = off, always with a word |
 | Navigation | `.site-header` | Sticky, Chalk, hairline. Links, `DE / EN` switch (44 px targets), CV button. On phones the links take a second row |

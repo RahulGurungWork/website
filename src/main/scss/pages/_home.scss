@@ -41,6 +41,10 @@
   .lede {
     max-width: 600px;
   }
+  // The two hero buttons are clear pills on their own, so their labels go without the usual underline.
+  .actions .btn {
+    text-decoration: none;
+  }
 }
 
 // Values: three numbered columns with a Forest rule on top.

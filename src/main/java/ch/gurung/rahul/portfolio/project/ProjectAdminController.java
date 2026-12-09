@@ -28,8 +28,11 @@ public class ProjectAdminController {
 
 	private final ProjectAdminService service;
 
-	public ProjectAdminController(ProjectAdminService service) {
+	private final ProjectImageAdminService images;
+
+	public ProjectAdminController(ProjectAdminService service, ProjectImageAdminService images) {
 		this.service = service;
+		this.images = images;
 	}
 
 	@GetMapping("/{lang:en|de}/admin/projects")
@@ -124,6 +127,9 @@ public class ProjectAdminController {
 		model.addAttribute("technologies", this.service.technologies());
 		model.addAttribute("statuses", ProjectStatus.values());
 		model.addAttribute("fieldOrder", ProjectForm.fieldOrder());
+		if (id != null) {
+			model.addAttribute("images", this.images.list(id));
+		}
 		return "admin/projects/form";
 	}
 

@@ -407,3 +407,51 @@
     width: 100%;
   }
 }
+
+// ---------------------------------------------------------------- Project images (edit page)
+.admin-images {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-2xl);
+
+  h2 {
+    @include type("h3");
+  }
+}
+
+.admin-image-list {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    align-items: flex-start;
+    padding: var(--space-md);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+  }
+  img {
+    width: 160px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-default);
+  }
+}
+
+.admin-image-text {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: var(--space-xs);
+  justify-items: start;
+
+  p {
+    margin: 0;
+  }
+}

@@ -51,7 +51,7 @@
 					</div>
 					<div class="field">
 						<label for="issuedOn" th:text="#{admin.certificate.field.issuedOn}">Date</label>
-						<input type="date" th:field="*{issuedOn}"
+						<input th:field="*{issuedOn}" maxlength="10" autocomplete="off" spellcheck="false" th:placeholder="#{admin.date.placeholder}"
 							th:aria-invalid="${#fields.hasErrors('issuedOn')} ? 'true' : null"
 							th:aria-describedby="${#fields.hasErrors('issuedOn')} ? 'issuedOn-hint issuedOn-error' : 'issuedOn-hint'">
 						<span class="hint" id="issuedOn-hint" th:text="#{admin.certificate.issuedOnHint}">Optional, for

@@ -26,10 +26,10 @@ public class ProjectForm {
 	@NotNull(message = "{admin.form.required}")
 	private ProjectStatus status = ProjectStatus.CURRENT;
 
-	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+	@DateTimeFormat(pattern = "dd.MM.yyyy", fallbackPatterns = { "d.M.yyyy", "yyyy-MM-dd" })
 	private LocalDate startedOn;
 
-	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+	@DateTimeFormat(pattern = "dd.MM.yyyy", fallbackPatterns = { "d.M.yyyy", "yyyy-MM-dd" })
 	private LocalDate endedOn;
 
 	@Size(max = 500, message = "{admin.project.url.tooLong}")

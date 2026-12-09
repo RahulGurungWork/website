@@ -9,10 +9,12 @@ import java.util.regex.Pattern;
 import ch.gurung.rahul.portfolio.admin.Base32;
 import ch.gurung.rahul.portfolio.admin.MutableClock;
 import ch.gurung.rahul.portfolio.admin.Totp;
+import com.microsoft.playwright.APIResponse;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.ColorScheme;
+import com.microsoft.playwright.options.FilePayload;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -38,6 +40,12 @@ class AdminBrowserIT extends BrowserTestSupport {
 
 	private static final byte[] KEY = "12345678901234567890".getBytes(StandardCharsets.US_ASCII);
 
+	/**
+	 * A real 1×1 PNG, so the browser can show it.
+	 */
+	private static final byte[] PNG = java.util.Base64.getDecoder()
+		.decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");
+
 	private static final MutableClock CLOCK = new MutableClock(Instant.parse("2026-10-30T12:00:00Z"));
 
 	@DynamicPropertySource
@@ -56,6 +64,7 @@ class AdminBrowserIT extends BrowserTestSupport {
 			.click();
 		page.getByRole(AriaRole.LINK, link("New project")).click();
 		page.locator("#slug").fill("browser-test-project");
+		page.locator("#startedOn").fill("01.10.2026");
 		page.locator("#newTechnologies").fill("Playwright");
 		page.getByLabel("Show on the website").check();
 		page.locator("#titleEn").fill("Browser test project");
@@ -73,6 +82,32 @@ class AdminBrowserIT extends BrowserTestSupport {
 		assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setLevel(1)))
 			.hasText("Browser-Testprojekt");
 		assertThat(page.getByText("Playwright")).isVisible();
+	}
+
+	@Test
+	void imageUploadedInAdminIsTheCoverOnTheSite() {
+		Page page = loggedIn("en", ColorScheme.LIGHT);
+		page.navigate("/en/admin/projects");
+		page.locator("tr", new Page.LocatorOptions().setHasText("n8n-workflow")).locator("a[href$='/edit']").click();
+		assertThat(page.locator("#startedOn")).hasValue(Pattern.compile("\\d{2}\\.\\d{2}\\.\\d{4}"));
+
+		page.locator("#imageFile").setInputFiles(new FilePayload("overview.png", "image/png", PNG));
+		page.locator("#altEn").fill("Workflow overview");
+		page.locator("#altDe").fill("Workflow-Übersicht");
+		page.getByRole(AriaRole.BUTTON, button("Upload image")).click();
+
+		assertThat(page).hasURL(Pattern.compile(".*/en/admin/projects/\\d+/edit#images$"));
+		assertThat(page.getByRole(AriaRole.STATUS)).hasText("Image uploaded.");
+		assertThat(page.locator(".admin-image-list img")).hasAttribute("alt", "Workflow overview");
+		assertNoViolations(page, "project edit page with an image");
+
+		page.navigate("/de/projects/n8n-workflow");
+		Locator cover = page.locator(".project-visual img");
+		assertThat(cover).hasAttribute("alt", "Workflow-Übersicht");
+		String src = cover.getAttribute("src");
+		APIResponse image = page.request().get(src);
+		org.assertj.core.api.Assertions.assertThat(image.status()).isEqualTo(200);
+		org.assertj.core.api.Assertions.assertThat(image.headers()).containsEntry("content-type", "image/png");
 	}
 
 	@Test
