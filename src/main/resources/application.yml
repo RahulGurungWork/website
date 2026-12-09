@@ -10,6 +10,13 @@ spring:
       ddl-auto: validate   # Flyway owns the schema
   flyway:
     locations: classpath:db/migration
+  servlet:
+    multipart:
+      # Admin image uploads: ProjectImageAdminService accepts up to 5 MB and explains anything larger. These limits are
+      # far higher on purpose: a request over them fails before the controller (the CSRF token cannot be read), so the
+      # admin would see a bare 403 instead of the "larger than 5 MB" message.
+      max-file-size: 50MB
+      max-request-size: 51MB
   messages:
     basename: i18n/messages
     encoding: UTF-8

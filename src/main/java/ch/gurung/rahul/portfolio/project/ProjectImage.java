@@ -33,6 +33,26 @@ public class ProjectImage {
 	protected ProjectImage() {
 	}
 
+	/**
+	 * A new screenshot uploaded in the admin panel; its bytes are stored as {@link ProjectImageData}.
+	 */
+	ProjectImage(Project project, String path, String altEn, String altDe, int sortOrder) {
+		this.project = project;
+		this.path = path;
+		this.altEn = altEn;
+		this.altDe = altDe;
+		this.sortOrder = sortOrder;
+	}
+
+	void updateAlt(String altEn, String altDe) {
+		this.altEn = altEn;
+		this.altDe = altDe;
+	}
+
+	void setSortOrder(int sortOrder) {
+		this.sortOrder = sortOrder;
+	}
+
 	public Long getId() {
 		return this.id;
 	}

@@ -42,6 +42,9 @@ class ProjectAdminControllerTest {
 	@MockitoBean
 	private ProjectAdminService service;
 
+	@MockitoBean
+	private ProjectImageAdminService images;
+
 	@Test
 	void loggedOutVisitorsAreSentToLogin() throws Exception {
 		this.mvc.perform(get("/de/admin/projects")).andExpect(redirectedUrl("/de/admin/login"));
@@ -69,22 +72,51 @@ class ProjectAdminControllerTest {
 		String html = html(get("/en/admin/projects/new"));
 
 		assertThat(html).contains("<h1>New project</h1>", "action=\"/en/admin/projects/new\"",
-				"<label for=\"titleEn\">Title</label>", "id=\"titleDe\"", "lang=\"de\"", "type=\"date\"",
+				"<label for=\"titleEn\">Title</label>", "id=\"titleDe\"", "lang=\"de\"", "placeholder=\"dd.mm.yyyy\"",
 				"name=\"published\"");
+		assertThat(html).doesNotContain("type=\"date\"", "id=\"images\"");
 	}
 
 	@Test
 	@WithMockUser(roles = "ADMIN")
 	void invalidInputShowsErrorsAndKeepsValues() throws Exception {
 		String html = html(valid(post("/de/admin/projects/new"), "slug", "Not A Slug", "titleDe", "", "startedOn",
-				"2026-10-10", "endedOn", "2026-10-01")
+				"10.10.2026", "endedOn", "1.10.2026")
 			.with(csrf()));
 
 		assertThat(html).contains("role=\"alert\"", "Nur Kleinbuchstaben, Ziffern und einzelne Bindestriche",
 				"Titel (Deutsch): Bitte füllen Sie dieses Feld aus.",
 				"Das Abschlussdatum kann nicht vor dem Startdatum liegen.", "value=\"Not A Slug\"",
+				"value=\"10.10.2026\"", "value=\"01.10.2026\"",
 				"aria-invalid=\"true\"");
 		then(this.service).should(never()).create(any());
+	}
+
+	@Test
+	@WithMockUser(roles = "ADMIN")
+	void impossibleDateIsRejectedWithTheFormat() throws Exception {
+		String html = html(valid(post("/en/admin/projects/new"), "startedOn", "31.02.2026").with(csrf()));
+
+		assertThat(html).contains("Started: Please enter a valid date as day.month.year, e.g. 26.07.2024.");
+		then(this.service).should(never()).create(any());
+	}
+
+	@Test
+	@WithMockUser(roles = "ADMIN")
+	void editFormShowsDatesAsDayMonthYearAndTheImages() throws Exception {
+		ProjectForm form = new ProjectForm();
+		form.setStartedOn(java.time.LocalDate.of(2026, 7, 26));
+		given(this.service.form(5)).willReturn(Optional.of(form));
+		given(this.images.list(5)).willReturn(List.of(
+				new ProjectImageAdminService.Row(11, "upload-a.png", "Overview", "Übersicht", true, false),
+				new ProjectImageAdminService.Row(12, "upload-b.png", "Detail", "Detailansicht", false, true)));
+
+		String html = html(get("/de/admin/projects/5/edit"));
+
+		assertThat(html).contains("value=\"26.07.2026\"", "placeholder=\"TT.MM.JJJJ\"", "<h2 id=\"images-heading\">Bilder</h2>",
+				"src=\"/img/projects/upload-a.png\" alt=\"\"", "Titelbild",
+				"action=\"/de/admin/projects/5/images/12/move\"", "action=\"/de/admin/projects/5/images/11/delete\"",
+				"enctype=\"multipart/form-data\"", "action=\"/de/admin/projects/5/images\"");
 	}
 
 	@Test

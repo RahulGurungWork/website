@@ -56,15 +56,17 @@
 					<div class="admin-row">
 						<div class="field">
 							<label for="startedOn" th:text="#{admin.project.field.startedOn}">Started</label>
-							<input type="date" th:field="*{startedOn}"
+							<input th:field="*{startedOn}" maxlength="10" autocomplete="off" spellcheck="false" th:placeholder="#{admin.date.placeholder}"
 								th:aria-invalid="${#fields.hasErrors('startedOn')} ? 'true' : null"
-								th:aria-describedby="${#fields.hasErrors('startedOn')} ? 'startedOn-error' : null">
+								th:aria-describedby="${#fields.hasErrors('startedOn')} ? 'startedOn-hint startedOn-error' : 'startedOn-hint'">
+							<span class="hint" id="startedOn-hint" th:text="#{admin.date.hint}">Day.month.year, e.g.
+								26.07.2024.</span>
 							<span class="field-error" id="startedOn-error" th:if="${#fields.hasErrors('startedOn')}"
 								th:text="${#fields.errors('startedOn')[0]}">Error</span>
 						</div>
 						<div class="field">
 							<label for="endedOn" th:text="#{admin.project.field.endedOn}">Finished</label>
-							<input type="date" th:field="*{endedOn}"
+							<input th:field="*{endedOn}" maxlength="10" autocomplete="off" spellcheck="false" th:placeholder="#{admin.date.placeholder}"
 								th:aria-invalid="${#fields.hasErrors('endedOn')} ? 'true' : null"
 								th:aria-describedby="${#fields.hasErrors('endedOn')} ? 'endedOn-hint endedOn-error' : 'endedOn-hint'">
 							<span class="hint" id="endedOn-hint" th:text="#{admin.project.endedOnHint}">Leave empty
@@ -185,6 +187,84 @@
 						th:text="#{admin.action.cancel}">Cancel</a>
 				</div>
 			</form>
+
+			<!--/* Images only for a saved project: uploads need its id. Separate forms, since the project form above is not
+				multipart and forms cannot be nested (ProjectImageAdminController). */-->
+			<section class="admin-images" id="images" th:if="${projectId != null}" aria-labelledby="images-heading">
+				<h2 id="images-heading" th:text="#{admin.image.heading}">Images</h2>
+				<p th:text="#{admin.image.lead}">Screenshots shown on the project page.</p>
+				<p class="form-status" role="status" th:if="${imageNotice}" th:text="#{__${imageNotice}__}">Image
+					uploaded.</p>
+
+				<p th:if="${images.isEmpty()}" th:text="#{admin.image.empty}">No images yet.</p>
+				<ol class="admin-image-list" th:unless="${images.isEmpty()}">
+					<!--/* alt="" on the thumbnail: both descriptions are shown as text right next to it. */-->
+					<li th:each="image : ${images}" th:with="alt=${lang == 'de'} ? ${image.altDe} : ${image.altEn}">
+						<img th:src="@{/img/projects/{p}(p=${image.path})}" alt="" width="160"
+							height="100" loading="lazy">
+						<div class="admin-image-text">
+							<span class="tag" th:if="${image.first}" th:text="#{admin.image.cover}">Cover</span>
+							<p lang="en" th:text="${image.altEn}">Alt text</p>
+							<p lang="de" th:text="${image.altDe}">Alt-Text</p>
+							<div class="admin-actions">
+								<form th:unless="${image.first}" method="post"
+									th:action="@{/{l}/admin/projects/{id}/images/{i}/move(l=${lang}, id=${projectId}, i=${image.id})}">
+									<input type="hidden" name="direction" value="up">
+									<button class="admin-link" type="submit"
+										th:aria-label="|#{admin.action.up}: ${alt}|"
+										th:text="#{admin.action.up}">Move up</button>
+								</form>
+								<form th:unless="${image.last}" method="post"
+									th:action="@{/{l}/admin/projects/{id}/images/{i}/move(l=${lang}, id=${projectId}, i=${image.id})}">
+									<input type="hidden" name="direction" value="down">
+									<button class="admin-link" type="submit"
+										th:aria-label="|#{admin.action.down}: ${alt}|"
+										th:text="#{admin.action.down}">Move down</button>
+								</form>
+								<form method="post"
+									th:action="@{/{l}/admin/projects/{id}/images/{i}/delete(l=${lang}, id=${projectId}, i=${image.id})}">
+									<button class="admin-link admin-danger" type="submit"
+										th:aria-label="|#{admin.action.delete}: ${alt}|"
+										th:text="#{admin.action.delete}">Delete</button>
+								</form>
+							</div>
+						</div>
+					</li>
+				</ol>
+
+				<form class="admin-form" method="post" enctype="multipart/form-data" novalidate
+					th:action="@{/{l}/admin/projects/{id}/images(l=${lang}, id=${projectId})}">
+					<fieldset>
+						<legend th:text="#{admin.image.uploadHeading}">Add an image</legend>
+						<div class="form-status form-errors" role="alert" th:if="${imageError}">
+							<p th:text="#{__${imageError}__}">Please choose an image file.</p>
+						</div>
+						<div class="field">
+							<label for="imageFile" th:text="#{admin.image.field.file}">Image file</label>
+							<input type="file" id="imageFile" name="file" required
+								accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="imageFile-hint">
+							<span class="hint" id="imageFile-hint" th:text="#{admin.image.fileHint}">PNG, JPEG, WebP or
+								GIF, at most 5 MB.</span>
+						</div>
+						<div class="field">
+							<label for="altEn" th:text="#{admin.image.field.altEn}">Description (English)</label>
+							<input id="altEn" name="altEn" lang="en" required maxlength="300" th:value="${altEn}"
+								aria-describedby="alt-hint">
+						</div>
+						<div class="field">
+							<label for="altDe" th:text="#{admin.image.field.altDe}">Description (German)</label>
+							<input id="altDe" name="altDe" lang="de" required maxlength="300" th:value="${altDe}"
+								aria-describedby="alt-hint">
+							<span class="hint" id="alt-hint" th:text="#{admin.image.altHint}">Say what the image
+								shows.</span>
+						</div>
+						<div>
+							<button class="btn btn-secondary" type="submit" th:text="#{admin.image.upload}">Upload
+								image</button>
+						</div>
+					</fieldset>
+				</form>
+			</section>
 		</div>
 	</main>
 </body>

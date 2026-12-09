@@ -24,7 +24,7 @@ public class CertificationForm {
 	@Size(max = 200, message = "{admin.certificate.issuer.tooLong}")
 	private String issuer = "";
 
-	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+	@DateTimeFormat(pattern = "dd.MM.yyyy", fallbackPatterns = { "d.M.yyyy", "yyyy-MM-dd" })
 	private LocalDate issuedOn;
 
 	@Size(max = 500, message = "{admin.project.url.tooLong}")
