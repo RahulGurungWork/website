@@ -3,11 +3,13 @@ package ch.gurung.rahul.portfolio.project;
 import java.io.IOException;
 import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
@@ -36,6 +38,10 @@ public class ProjectImageAdminController {
 		}
 		else if (this.service.upload(id, bytes, altEn, altDe)) {
 			redirect.addFlashAttribute("imageNotice", "admin.image.uploaded");
+		}
+		else {
+			// The project was deleted meanwhile (e.g. in another tab): say so instead of redirecting to its edit page
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 		}
 		return back(lang, id);
 	}

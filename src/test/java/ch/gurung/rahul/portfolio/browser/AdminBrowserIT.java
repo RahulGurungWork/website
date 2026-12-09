@@ -98,7 +98,8 @@ class AdminBrowserIT extends BrowserTestSupport {
 
 		assertThat(page).hasURL(Pattern.compile(".*/en/admin/projects/\\d+/edit#images$"));
 		assertThat(page.getByRole(AriaRole.STATUS)).hasText("Image uploaded.");
-		assertThat(page.locator(".admin-image-list img")).hasAttribute("alt", "Workflow overview");
+		assertThat(page.locator(".admin-image-list img")).hasAttribute("alt", "");
+		assertThat(page.locator(".admin-image-list p[lang=en]")).hasText("Workflow overview");
 		assertNoViolations(page, "project edit page with an image");
 
 		page.navigate("/de/projects/n8n-workflow");

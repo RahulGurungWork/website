@@ -114,7 +114,7 @@ class ProjectAdminControllerTest {
 		String html = html(get("/de/admin/projects/5/edit"));
 
 		assertThat(html).contains("value=\"26.07.2026\"", "placeholder=\"TT.MM.JJJJ\"", "<h2 id=\"images-heading\">Bilder</h2>",
-				"src=\"/img/projects/upload-a.png\" alt=\"Übersicht\"", "Titelbild",
+				"src=\"/img/projects/upload-a.png\" alt=\"\"", "Titelbild",
 				"action=\"/de/admin/projects/5/images/12/move\"", "action=\"/de/admin/projects/5/images/11/delete\"",
 				"enctype=\"multipart/form-data\"", "action=\"/de/admin/projects/5/images\"");
 	}

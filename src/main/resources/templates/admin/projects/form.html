@@ -198,8 +198,9 @@
 
 				<p th:if="${images.isEmpty()}" th:text="#{admin.image.empty}">No images yet.</p>
 				<ol class="admin-image-list" th:unless="${images.isEmpty()}">
+					<!--/* alt="" on the thumbnail: both descriptions are shown as text right next to it. */-->
 					<li th:each="image : ${images}" th:with="alt=${lang == 'de'} ? ${image.altDe} : ${image.altEn}">
-						<img th:src="@{/img/projects/{p}(p=${image.path})}" th:alt="${alt}" width="160"
+						<img th:src="@{/img/projects/{p}(p=${image.path})}" alt="" width="160"
 							height="100" loading="lazy">
 						<div class="admin-image-text">
 							<span class="tag" th:if="${image.first}" th:text="#{admin.image.cover}">Cover</span>

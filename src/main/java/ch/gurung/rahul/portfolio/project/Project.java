@@ -52,7 +52,7 @@ public class Project {
 	private Set<ProjectTranslation> translations = new LinkedHashSet<>();
 
 	@OneToMany(mappedBy = "project")
-	@OrderBy("sortOrder")
+	@OrderBy("sortOrder ASC, id ASC") // same order as the admin list, so its "Cover" is the cover on the site
 	private Set<ProjectImage> images = new LinkedHashSet<>();
 
 	@ManyToMany

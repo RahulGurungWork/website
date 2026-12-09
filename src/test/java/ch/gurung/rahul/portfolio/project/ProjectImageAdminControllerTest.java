@@ -80,6 +80,19 @@ class ProjectImageAdminControllerTest {
 
 	@Test
 	@WithMockUser(roles = "ADMIN")
+	void uploadToADeletedProjectIsNotFound() throws Exception {
+		given(this.service.upload(eq(4L), any(), eq("Overview"), eq("Übersicht"))).willReturn(false);
+
+		this.mvc
+			.perform(multipart("/en/admin/projects/4/images").file(file(PNG))
+				.param("altEn", "Overview")
+				.param("altDe", "Übersicht")
+				.with(csrf()))
+			.andExpect(status().isNotFound());
+	}
+
+	@Test
+	@WithMockUser(roles = "ADMIN")
 	void fileThatIsNoImageIsRefusedAndAltTextsKept() throws Exception {
 		byte[] svg = "<svg xmlns=\"http://www.w3.org/2000/svg\"><script>alert(1)</script></svg>".getBytes();
 
