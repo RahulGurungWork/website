@@ -1,7 +1,7 @@
 @use "../abstracts/tokens" as *;
 @use "../abstracts/mixins" as *;
 
-// Buttons (Figma: Components v2 / Button). Pill shape, label underlined, optional arrow that moves on hover.
+// Buttons (Figma: Components v2 / Button). Pill shape, no underline, optional arrow that moves on hover.
 // Primary: one per view, the main action. Secondary: supporting action. Ghost: inline/tertiary.
 // Inverse: on Forest/Ink backgrounds. Danger: confirm pages only, the verb carries the meaning.
 .btn {
@@ -15,19 +15,15 @@
   border-radius: var(--radius-full);
   background: transparent;
   color: var(--color-text-brand);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   @include type("button");
 
   &:hover {
     gap: 12px;
-    text-decoration-thickness: 1px;
   }
   &:focus-visible {
-    text-decoration: none;
     @include focus-ring;
   }
   &:disabled,
@@ -39,7 +35,6 @@
 }
 
 .btn-arrow {
-  text-decoration: none;
   display: inline-block;
 }
 
@@ -71,10 +66,6 @@
 .btn-link {
   min-height: 44px;
   padding-inline: 0;
-  text-decoration: none;
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 .btn-inverse {
@@ -103,7 +94,6 @@
   padding: 0;
   border-color: var(--color-border-strong);
   color: var(--color-text-primary);
-  text-decoration: none;
   &:hover {
     gap: 0;
     background: var(--color-bg-subtle);

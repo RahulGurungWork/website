@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/admin :: layout(~{::title}, ~{::main})}" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<title th:text="#{admin.texts.title}">Texts – Admin</title>
+</head>
+<body>
+	<main id="main" class="section">
+		<div class="wrap">
+			<div class="section-head">
+				<span class="eyebrow" th:text="#{admin.label}">Admin</span>
+				<h1 th:text="#{admin.texts.heading}">Texts</h1>
+				<p th:text="#{admin.texts.lead}">The texts of the website in English and German.</p>
+			</div>
+
+			<div class="admin-table-wrap">
+				<table class="admin-table">
+					<thead>
+						<tr>
+							<th scope="col" th:text="#{admin.texts.col.group}">Section</th>
+							<th scope="col" th:text="#{admin.texts.col.texts}">Texts</th>
+							<th scope="col" th:text="#{admin.texts.col.changed}">Changed</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="group : ${groups}">
+							<th scope="row"><a th:href="@{/{l}/admin/texts/{g}(l=${lang}, g=${group.name})}"
+									th:text="#{__${'admin.texts.group.' + group.name}__}">Home page</a></th>
+							<td th:text="${group.texts}">12</td>
+							<td th:text="${group.changed}">0</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

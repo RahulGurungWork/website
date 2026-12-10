@@ -32,6 +32,12 @@
 					<a class="btn btn-secondary" th:href="@{/{l}/admin/messages(l=${lang})}"><span
 							th:text="#{admin.nav.messages}">Messages</span><span class="btn-arrow" aria-hidden="true">→</span></a>
 				</li>
+				<li class="panel">
+					<h3 th:text="#{admin.nav.texts}">Texts</h3>
+					<p th:text="#{admin.dashboard.textsManage}">Texts of the website in English and German</p>
+					<a class="btn btn-secondary" th:href="@{/{l}/admin/texts(l=${lang})}"><span
+							th:text="#{admin.nav.texts}">Texts</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+				</li>
 			</ul>
 		</div>
 	</main>

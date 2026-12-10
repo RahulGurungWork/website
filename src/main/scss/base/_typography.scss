@@ -42,15 +42,21 @@ p {
   max-width: $measure;
 }
 
+// Links are never underlined. Inside running text they are bold as well as Forest, so they stand out by more
+// than their colour (WCAG 1.4.1).
 a {
   color: var(--color-text-brand);
-  text-underline-offset: 3px;
-  &:hover {
-    text-decoration-thickness: 2px;
-  }
+  text-decoration: none;
   &:focus-visible {
     @include focus-ring;
     border-radius: 2px;
+  }
+}
+
+:where(p, dd, figcaption) a:not(.btn) {
+  font-weight: 600;
+  &:hover {
+    color: var(--color-text-primary);
   }
 }
 

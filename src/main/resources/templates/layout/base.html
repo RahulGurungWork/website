@@ -11,9 +11,9 @@ and supplies its own <title> and <main id="main">. Model attributes come from La
 	<meta name="description" th:content="#{site.description}">
 	<link th:each="alternate : ${alternateUrls}" rel="alternate" th:hreflang="${alternate.key}"
 		th:href="${alternate.value}">
-	<link rel="icon" th:href="@{/favicon.ico}" sizes="32x32">
-	<link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml">
-	<link rel="apple-touch-icon" th:href="@{/apple-touch-icon.png}">
+	<link rel="icon" th:href="@{/favicon.ico(v=2)}" sizes="32x32">
+	<link rel="icon" th:href="@{/favicon.svg(v=2)}" type="image/svg+xml">
+	<link rel="apple-touch-icon" th:href="@{/apple-touch-icon.png(v=2)}">
 	<link rel="preload" th:href="@{/fonts/atkinson-next-400.woff2}" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" th:href="@{/css/app.css}">
 	<meta name="theme-color" content="#F6F7F4">

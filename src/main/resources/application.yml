@@ -18,6 +18,7 @@ spring:
       max-file-size: 50MB
       max-request-size: 51MB
   messages:
+    # Defaults of the texts; the admin panel can change them (text.SiteTextConfig reads this basename)
     basename: i18n/messages
     encoding: UTF-8
     fallback-to-system-locale: false

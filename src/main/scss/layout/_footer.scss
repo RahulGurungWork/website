@@ -9,9 +9,8 @@
 
   a {
     color: var(--color-text-on-brand);
-    text-decoration: none;
     &:hover {
-      text-decoration: underline;
+      color: var(--color-bg-accent);
     }
     &:focus-visible {
       @include focus-ring(true);
