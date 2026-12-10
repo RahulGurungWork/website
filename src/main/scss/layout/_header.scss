@@ -35,7 +35,6 @@
   font-size: 26px;
   line-height: 32px;
   color: var(--color-text-primary);
-  text-decoration: none;
   @include desktop {
     font-size: 30px;
   }
@@ -86,13 +85,13 @@
     min-height: 44px;
     font-weight: 500;
     color: var(--color-text-primary);
-    text-decoration: none;
-    &:hover,
+    &:hover {
+      color: var(--color-text-brand);
+    }
+    // The current page: Forest and bold, so it differs by more than colour.
     &[aria-current] {
       color: var(--color-text-brand);
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 6px;
+      font-weight: 700;
     }
   }
 }
@@ -136,11 +135,9 @@
     min-width: 44px;
     min-height: 44px;
     color: var(--color-text-secondary);
-    text-decoration: none;
     @include type("small");
     &:hover {
       color: var(--color-text-brand);
-      text-decoration: underline;
     }
     &[aria-current="true"] {
       font-weight: 700;

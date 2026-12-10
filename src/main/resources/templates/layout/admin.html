@@ -9,8 +9,8 @@ and supplies its own <title> and <main id="main">. The logout button shows when 
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex, nofollow">
 	<title th:replace="${title}">Admin – Rahul Gurung</title>
-	<link rel="icon" th:href="@{/favicon.ico}" sizes="32x32">
-	<link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml">
+	<link rel="icon" th:href="@{/favicon.ico(v=2)}" sizes="32x32">
+	<link rel="icon" th:href="@{/favicon.svg(v=2)}" type="image/svg+xml">
 	<link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
@@ -33,6 +33,9 @@ and supplies its own <title> and <main id="main">. The logout button shows when 
 					<li><a th:href="@{/{l}/admin/messages(l=${l})}"
 							th:aria-current="${#strings.startsWith(page, '/admin/messages')} ? 'page' : null"
 							th:text="#{admin.nav.messages}">Messages</a></li>
+					<li><a th:href="@{/{l}/admin/texts(l=${l})}"
+							th:aria-current="${#strings.startsWith(page, '/admin/texts')} ? 'page' : null"
+							th:text="#{admin.nav.texts}">Texts</a></li>
 				</ul>
 			</nav>
 			<div class="admin-sidebar-foot">

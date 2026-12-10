@@ -46,9 +46,8 @@
   align-items: center;
   min-height: 44px;
   font-weight: 600;
-  text-decoration: none;
   &:hover {
-    text-decoration: underline;
+    color: var(--color-text-primary);
   }
 }
 

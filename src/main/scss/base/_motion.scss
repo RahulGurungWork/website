@@ -24,20 +24,7 @@
       color var(--duration-fast) ease,
       background-color var(--duration-fast) ease,
       border-color var(--duration-fast) ease,
-      text-decoration-color var(--duration-fast) ease,
       gap var(--duration-fast) ease;
-  }
-
-  // Nav: the underline fades in instead of jumping.
-  .nav-links a {
-    text-decoration-line: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-    &:hover,
-    &[aria-current] {
-      text-decoration-color: currentColor;
-    }
   }
 
   // Cards: lift a little and take the Forest edge while pointed at; the visual zooms slightly.

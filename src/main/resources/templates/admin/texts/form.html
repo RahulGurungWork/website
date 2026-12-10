@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/admin :: layout(~{::title}, ~{::main})}" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<title th:text="|#{__${'admin.texts.group.' + group}__} – #{admin.texts.title}|">Home page – Texts – Admin</title>
+</head>
+<body>
+	<!--/* Every text of one group in English and German. An empty field, or the default text, removes the change. */-->
+	<main id="main" class="section">
+		<div class="wrap admin-form-wrap">
+			<div class="section-head">
+				<span class="eyebrow" th:text="#{admin.texts.heading}">Texts</span>
+				<h1 th:text="#{__${'admin.texts.group.' + group}__}">Home page</h1>
+				<p th:text="#{admin.texts.formLead}">Leave a field empty to bring back the default text.</p>
+				<p><a th:href="@{/{l}/admin/texts(l=${lang})}"><span aria-hidden="true">←</span> <span
+							th:text="#{admin.texts.back}">All texts</span></a></p>
+			</div>
+
+			<p class="form-status" role="status" th:if="${notice}" th:text="#{__${notice}__}">Saved.</p>
+
+			<form class="admin-form" method="post" th:action="@{/{l}/admin/texts/{g}(l=${lang}, g=${group})}"
+				novalidate>
+				<div class="form-status form-errors" role="alert" th:if="${!errors.isEmpty()}">
+					<p th:text="#{admin.form.errorSummary}">Please correct the following:</p>
+					<ul>
+						<li th:each="error : ${errors.values()}"><a th:href="|#${error.language}-${error.key}|"
+								th:text="|${error.key} (${#strings.toUpperCase(error.language)}): #{__${'admin.texts.error.' + error.problem}__}|">key
+								(EN): error</a></li>
+					</ul>
+				</div>
+
+				<fieldset th:each="entry : ${entries}">
+					<legend><code th:text="${entry.key}">home.headline</code></legend>
+					<p class="hint" th:if="${entry.arguments}" th:text="#{admin.texts.argumentsHint}">Keep
+						placeholders such as {0}.</p>
+
+					<div class="field" th:each="language : ${languages}"
+						th:with="field=|${language}:${entry.key}|, id=|${language}-${entry.key}|, error=${errors.get(field)}">
+						<label th:for="${id}"><span th:text="#{__${'admin.texts.language.' + language}__}">English</span>
+							<span class="admin-changed" th:if="${entry.changed(language)}"
+								th:text="#{admin.texts.changed}">Changed</span></label>
+						<textarea th:id="${id}" th:name="${field}" th:rows="${entry.rows}" maxlength="4000"
+							th:lang="${language}" th:text="${entry.text(language)}"
+							th:aria-invalid="${error != null} ? 'true' : null"
+							th:aria-describedby="${(entry.changed(language) ? id + '-default ' : '') + (error != null ? id + '-error' : '')}">Text</textarea>
+						<span class="hint" th:id="|${id}-default|" th:if="${entry.changed(language)}"><span
+								th:text="#{admin.texts.default}">Default:</span> <span th:lang="${language}"
+								th:text="${entry.defaultText(language)}">Default text</span></span>
+						<span class="field-error" th:id="|${id}-error|" th:if="${error != null}"
+							th:text="#{__${'admin.texts.error.' + error.problem}__}">Error</span>
+					</div>
+				</fieldset>
+
+				<div class="actions">
+					<button class="btn btn-primary" type="submit" th:text="#{admin.action.save}">Save</button>
+					<a class="btn btn-secondary" th:href="@{/{l}/admin/texts(l=${lang})}"
+						th:text="#{admin.action.cancel}">Cancel</a>
+				</div>
+			</form>
+		</div>
+	</main>
+</body>
+</html>

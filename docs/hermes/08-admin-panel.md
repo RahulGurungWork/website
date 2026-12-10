@@ -12,6 +12,7 @@ The admin panel lets Rahul manage the site content in the browser instead of wri
 | FR9 | Create, edit and delete certifications | Yes |
 | FR14 | Read contact messages, see whether the email was sent, mark as read, delete | Yes (new) |
 | – | Image uploads for project screenshots | Added 2026-12-09 (step A6) |
+| – | Change the texts of the public site (EN + DE) without a release | Added 2026-12-10 (step A7) |
 
 Admin pages exist in English and German (`/en/admin/…`, `/de/admin/…`) with the same language switcher as the public
 site.
@@ -27,6 +28,12 @@ site.
   PostgreSQL (table `project_image_data`, migration V8), so the nightly `pg_dump` backs them up and the server needs no
   extra volume; they are served at `/img/projects/upload-<uuid>.<ext>` with a one-year cache. The file type is checked
   by its first bytes, not its name, so SVG or HTML can never be uploaded.
+- **Texts** (page "Texts"): every text of the public site from `i18n/messages*.properties`, grouped by the first part
+  of its key (home page, about me, contact, CV, ...), in English and German. A change is stored in the table
+  `site_text` (migration V10) and wins over the file at once, without a deploy; an empty field or the default text
+  removes the change. The files stay the defaults (and the source for new texts). The admin panel's own texts are not
+  editable, so a bad edit cannot lock the admin out. Texts with placeholders such as `{0}` are checked before saving.
+  The legal notice and privacy pages are templates and still change only with a release.
 - **Dates** in admin forms are typed as `dd.mm.yyyy` (e.g. 26.07.2024), the same as in the admin lists, instead of the
   browser's date picker whose format depends on the browser language.
 
@@ -40,6 +47,7 @@ site.
 | A4 | Messages: inbox, detail, mark read, delete (V7 `read_at`) | Inbox shows new messages first. Built 2026-10-30: opening marks as read, "mark as unread", reply via email link, times in Swiss time |
 | A5 | Browser tests for login and editing, axe on admin pages, docs, deploy with the new `.env` values | Live admin works over HTTPS; CI green. Done 2026-10-30: `AdminBrowserIT` (axe found and fixed black table text in dark mode), deployed with V7, login configured in the server `.env` and tested live |
 | A6 | Project images: upload, order, delete; dates as dd.mm.yyyy | Built 2026-12-09: `ProjectImageAdminControllerTest`, `ProjectImageAdminServiceIT` |
+| A7 | Site texts: edit the public texts in EN and DE (V10 `site_text`) | Built 2026-12-10: `SiteTextMessageSourceTest`, `SiteTextAdminServiceTest`, `SiteTextAdminControllerTest`, `SiteTextRepositoryIT` |
 
 ## Tests
 

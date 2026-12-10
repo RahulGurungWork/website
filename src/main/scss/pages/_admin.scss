@@ -98,12 +98,6 @@
     align-items: flex-start;
   }
 
-  a {
-    text-decoration: none;
-    &:hover {
-      text-decoration: underline;
-    }
-  }
   form {
     display: block;
     margin: 0;
@@ -256,8 +250,6 @@
   color: var(--color-text-brand);
   font: inherit;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
   &:focus-visible {
     @include focus-ring;
@@ -454,4 +446,14 @@
   p {
     margin: 0;
   }
+}
+
+// ---------------------------------------------------------------- Site texts
+.admin-changed {
+  margin-left: var(--space-sm);
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-accent);
+  color: var(--color-text-brand);
+  @include type("small");
 }
